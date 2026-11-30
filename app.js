@@ -629,17 +629,29 @@ if (!window.QS_LITE) {
         hide();
     });
 
-    // ---------- Page khulte hi popup ----------
+    // ---------- Popup kab khule ----------
+    // v153 — ASLI GHALTI THEEK: pehle ye parda 600ms par khud khul jata tha, jabke browser ka
+    // asli install prompt (beforeinstallprompt) tab tak aaya hi nahi hota. Is liye "Install karein"
+    // dabane par sirf "menu se install karein" ke lafz aate the aur app install hi nahi hoti thi.
+    // Ab: Android/desktop par parda SIRF tab khulta hai jab asli prompt tayyar ho.
+    // iPhone par prompt hota hi nahi — wahan Safari ka tareeqa der se dikhaya jata hai.
+    // Aur kabhi bhi user menu -> "App install karein" se ye parda khul sakta hai.
     function init() {
         if (snoozed()) return;
+        if (!isIOS) return;                 // Android/desktop: neeche ka beforeinstallprompt sambhalega
+        var show = function () { if (!deferred && !snoozed()) build(); };
         if (window.qsSplashActive) {
-            // Splash chal raha hai — uske hatne ke baad popup dikhao
-            window.addEventListener('qs-splash-done', function () { setTimeout(build, 400); });
-            setTimeout(build, 4200); // safety
+            window.addEventListener('qs-splash-done', function () { setTimeout(show, 500); });
+            setTimeout(show, 4500);         // safety
         } else {
-            setTimeout(build, 600);
+            setTimeout(show, 2500);
         }
     }
+    // User menu ka "📲 App install karein" — hamesha kaam karta hai
+    window.FQInstall = {
+        open: function () { lsSet('qsInstallSnooze', '0'); build(); },
+        canPrompt: function () { return !!deferred; }
+    };
     if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
 })();
 
@@ -1040,6 +1052,9 @@ if (!window.QS_LITE) {
         deftheme: ['ڈیفالٹ تھیم (خریدی ہوئی محفوظ)', 'Default Theme (kharidi hui safe)', 'डिफ़ॉल्ट थीम (ख़रीदी हुई सुरक्षित)', 'Default Theme (purchases stay safe)'],
         logout: ['لاگ آؤٹ', 'Logout', 'लॉग आउट', 'Logout'],
         delprof: ['میری پروفائل ڈیلیٹ کریں', 'Meri Profile Delete Karein', 'मेरी प्रोफ़ाइल डिलीट करें', 'Delete My Profile'],
+        zubaan: ['زبان بدلیں', 'Zubaan badlein', 'ज़बान बदलें', 'Change language'],
+        install: ['ایپ انسٹال کریں', 'App install karein', 'ऐप इंस्टॉल करें', 'Install app'],
+        moretools: ['مزید ٹولز دکھائیں ▾', 'Aur tools dikhayein ▾', 'और टूल्स दिखाएँ ▾', 'Show more tools ▾'],
         goal: ['آج کا مقصد', 'Aaj ka Maqsad', 'आज का मक़सद', 'Today\u2019s Goal'],
         yaad: ['روز کی یاد دہانی', 'Roz ki yaad', 'रोज़ की याद', 'Daily Reminder'],
         quranmajeed: ['قرآن مجید', 'Quran Majeed', 'क़ुरआन मजीद', 'The Holy Quran'],
@@ -1061,6 +1076,13 @@ if (!window.QS_LITE) {
        Naya title jodna ho: sirf D mein ek entry. Sirf POORA match badalta hai — Arabic/content/data par asar nahi.
        Arkan / Nahw-Sarf pages apna alag engine rakhte hain, wahan ye band hai. */
     var D = {
+        'Lafz talash': ['لفظ تلاش', 'शब्द खोज', 'Word search'],
+        '900 alfaz mein': ['۹۰۰ الفاظ میں', '900 शब्दों में', 'in 900 words'],
+        'Lafz ya matlab likhein': ['لفظ یا مطلب لکھیں', 'शब्द या मतलब लिखें', 'Type a word or meaning'],
+        'Koi lafz nahi mila': ['کوئی لفظ نہیں ملا', 'कोई शब्द नहीं मिला', 'No word found'],
+        'Pehle 30 nateeje': ['پہلے ۳۰ نتائج', 'पहले 30 नतीजे', 'First 30 results'],
+        'Galti batayein': ['غلطی بتائیں', 'ग़लती बताएँ', 'Report a mistake'],
+        'Roz ki yaad': ['روز کی یاد دہانی', 'रोज़ की याद', 'Daily reminder'],
         /* ---- Home / login / menu ---- */
         'Aapka Pura Naam': ['آپ کا پورا نام', 'आपका पूरा नाम', 'Your Full Name'],
         'Password': ['پاس ورڈ', 'पासवर्ड', 'Password'],

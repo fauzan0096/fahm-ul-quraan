@@ -44,6 +44,7 @@
     <script src="tools-lang.js"></script>
     <script src="ui-extra.js"></script>
     <script src="daily-lang.js"></script>
+    <script src="lang-more.js"></script>
     <meta name="theme-color" content="#0F4C3A">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Figtree:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,800;1,600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
     <style>
@@ -257,6 +258,18 @@
         /* ===== v152: pehle 3 din sada home • lafz talash • dohrai card ===== */
         main.dash.early .quick, main.dash.early .mini-row { display: none; }
         .early-more { width: 100%; border: 1px dashed var(--secondary); background: rgba(184,146,58,.10); color: var(--text); border-radius: 14px; padding: 11px 14px; font: 600 13px 'Figtree', system-ui, sans-serif; cursor: pointer; }
+        /* ===== Zubaan chunne ka parda — pehli baar khulte hi, baad mein sirf settings se ===== */
+        .langpick { position: fixed; inset: 0; z-index: 12000; background: radial-gradient(120% 90% at 50% 0%, #17614B 0%, #0A2E24 70%); display: flex; align-items: center; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+        .langpick-box { position: relative; width: 100%; max-width: 430px; background: var(--card-bg); border: 1px solid rgba(217,182,90,.55); border-radius: 22px; padding: 22px 18px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; }
+        .langpick-bism { font-family: 'Amiri', serif; font-size: 20px; color: var(--secondary); line-height: 1.9; }
+        .langpick-t { font-size: 22px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; }
+        .langpick-u { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; font-size: 16px; color: var(--secondary); margin-bottom: 4px; }
+        .langpick-s { font-size: 12.5px; color: var(--text-light); line-height: 1.6; margin-bottom: 14px; }
+        .langpick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .lp-btn { padding: 13px 6px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--soft-bg); color: var(--text); font: 700 15px 'Figtree', system-ui, sans-serif; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .lp-btn.on { border-color: var(--secondary); background: linear-gradient(180deg, #E3C36E, #C79E3F); color: #2A2008; }
+        .langpick-close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--soft-bg); color: var(--text-light); font-size: 18px; cursor: pointer; }
+        @media (max-width: 340px) { .langpick-grid { grid-template-columns: 1fr; } }
         .ws-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
         .ws-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; color: var(--primary); }
         .ws-head small { margin-inline-start: auto; font-size: 11.5px; font-weight: 600; color: var(--text-light); }
@@ -366,6 +379,18 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </head>
 <body>
 
+    <!-- 🌐 ZUBAAN — app khulte hi ek martaba; uske baad user menu (settings) se -->
+    <div id="langPick" class="langpick hidden" role="dialog" aria-modal="true" aria-label="Zubaan">
+        <div class="langpick-box">
+            <button type="button" class="langpick-close hidden" id="lpClose" onclick="closeLangPick()" aria-label="Band karein">✕</button>
+            <div class="langpick-bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h2 class="langpick-t">Zubaan chunein</h2>
+            <div class="langpick-u">زبان منتخب کریں</div>
+            <p class="langpick-s">App ki zubaan — baad mein Settings se badal sakte hain</p>
+            <div class="langpick-grid" id="lpGrid"></div>
+        </div>
+    </div>
+
     <!-- LOGIN -->
     <div id="loginScreen" class="login-container">
         <div class="login-box">
@@ -392,6 +417,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                     <button class="icon-btn user-chip" onclick="toggleUserMenu(event)"><i class="qi" data-qi="user" style="font-size:19px;margin-inline-end:6px"></i><span id="userChipName">ID</span><span id="userChipStk" class="stk-row"></span> ▾</button>
                     <div class="user-drop hidden" id="userDrop">
                         <div class="user-drop-info">Profile: <b id="userDropProfile">-</b><br><small>Role: <span id="userDropRole">-</span></small><div id="userDropStk" class="stk-big-row"></div></div>
+                        <button class="ud-switch" onclick="openLangPick()">🌐 <span data-lb="zubaan">Zubaan badlein</span></button>
+                        <button class="ud-shop" onclick="if(window.FQInstall)FQInstall.open()">📲 <span data-lb="install">App install karein</span></button>
                         <button class="ud-shop" onclick="window.NS&&NS.open()"><i class="qi" data-qi="arkan" style="font-size:1.25em;vertical-align:-.25em;margin-inline-end:.3em"></i><span data-lb="namazhisab">Namaz ka Hisaab</span></button>
                         <button class="ud-shop" onclick="FQBackup.open()">💾 <span data-lb="backup">Backup / Restore</span></button>
                         <button class="ud-cert" onclick="handleCertificateClick()">🏆 <span data-lb="cert">Completion Certificate</span></button>
@@ -408,7 +435,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 <span id="xpBadge" class="xp-badge hidden">⭐ Lvl 1</span>
                 <span id="streakBadge" class="streak-badge hidden">🔥 0</span>
                 <span class="ht-spacer"></span>
-                <button id="langSel" class="lang-cycle" data-qs-lang onclick="QSLang.cycle()" title="Meaning ki zubaan badlein">اردو</button>
+                <!-- Zubaan ab header par nahi — user menu (settings) mein hai. Ye button sirf
+                     engine ke liye maujood rehta hai (QSLang.paint isi ko dikhata/updates karta hai). -->
+                <button id="langSel" class="lang-cycle hidden" data-qs-lang onclick="QSLang.cycle()" title="Meaning ki zubaan badlein">اردو</button>
                 <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">🌙</button>
             </div>
         </header>
@@ -424,6 +453,21 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 </div>
                 <div class="dg-bar"><div class="dg-fill" id="dailyGoalFill"></div></div>
             </section>
+
+            <!-- ⭐ APP KA ASAL MAQSAD: aaj ke 10 lafz (900 alfaz ka course) — sab se pehle yahi -->
+            <div id="weakCard" class="tool-card hidden"></div>
+            <div id="revCard" class="tool-card hidden"></div>
+            <div id="blockCard" class="tool-card hidden"></div>
+
+            <div id="courseTab" class="view-section active">
+                <div id="todayCard"></div>
+                <div class="sec-head"><span>📍 Aapka Safar</span><small>90 din • Silver 🥈 • Gold 🥇</small></div>
+                <div class="journey-wrap" id="journeyMap"></div>
+
+                <div class="sec-head day-head"><h2 id="dayTitle">Day 1</h2><small>Aaj ke 10 lafz</small></div>
+                <div class="grid-container" id="courseGrid"></div>
+                <button id="startExamBtn" class="exam-btn" onclick="startWordExam()">📝 Day 1 Exam</button>
+            </div>
 
             <nav class="quick" aria-label="Seekhein aur khelein">
                 <a href="quran.html" class="top-link-btn"><span class="ti" data-tone="emerald"><i class="qi" data-qi="quran"></i></span><span data-lb="quran">Quran</span></a>
@@ -465,19 +509,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 <div class="qr-row"><div id="qiblaCard"></div><div id="ramadanCard"></div></div>
             </div>
 
-            <div id="weakCard" class="tool-card hidden"></div>
-            <div id="revCard" class="tool-card hidden"></div>
-            <div id="blockCard" class="tool-card hidden"></div>
-
-            <div id="courseTab" class="view-section active">
-                <div id="todayCard"></div>
-                <div class="sec-head"><span>📍 Aapka Safar</span><small>90 din • Silver 🥈 • Gold 🥇</small></div>
-                <div class="journey-wrap" id="journeyMap"></div>
-
-                <div class="sec-head day-head"><h2 id="dayTitle">Day 1</h2><small>Aaj ke 10 lafz</small></div>
-                <div class="grid-container" id="courseGrid"></div>
-                <button id="startExamBtn" class="exam-btn" onclick="startWordExam()">📝 Day 1 Exam</button>
-            </div>
         </main>
 
         <nav class="bottom-nav" aria-label="Main menu">
@@ -1291,9 +1322,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             if (early) {
                 if (!btn) {
                     btn = document.createElement('button'); btn.id = 'earlyMoreBtn'; btn.className = 'early-more';
-                    btn.textContent = 'Aur tools dikhayein ▾';
+                    btn.textContent = (window.QSLang && QSLang.t) ? QSLang.t('moretools') : 'Aur tools dikhayein ▾';
                     btn.onclick = () => { localStorage.setItem(pk('showAllTools'), '1'); applyEarlyMode(); };
-                    document.getElementById('courseTab').before(btn);
+                    // Sab se neeche — course ab sab se pehle hai, tools uske baad
+                    const dm = document.querySelector('main.dash'); if (dm) dm.appendChild(btn);
                 }
             } else if (btn) btn.remove();
         }
@@ -1721,7 +1753,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
         // --- 🏆 CERTIFICATE (Urdu right | English left) ---
         function drawCertificateCanvas(userName, isGold, score, callback, isoOverride) {
-            const arabicName = "فوزان الطاف غورمي المحمدي النوري المدني";
             const iso = isoOverride || certDateISO(isGold), dateStr = iso.split('-').reverse().join('/');
             const sNo = sanadNo(userName, isGold, score, iso);
             const W = 1600, H = 1131, CX = W / 2;
@@ -1809,14 +1840,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 }
                 ctx.strokeStyle = '#55645C'; ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.moveTo(sx - 210, 910); ctx.lineTo(sx + 210, 910); ctx.stroke();
-                ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillStyle = '#0F4C3A';
-                // Lamba arabi naam: width ke hisab se font chhota, taaki frame ke andar rahe
-                let aSize = 36; const maxAW = 420;
-                ctx.font = `700 ${aSize}px "Amiri", serif`;
-                while (ctx.measureText(arabicName).width > maxAW && aSize > 18) { aSize -= 1; ctx.font = `700 ${aSize}px "Amiri", serif`; }
-                ctx.textBaseline = 'alphabetic'; ctx.fillText(arabicName, sx, 975); ctx.textBaseline = 'middle'; // line se neeche, saaf jagah
-                ctx.direction = 'ltr'; ctx.fillStyle = '#55645C'; ctx.font = '400 22px "Figtree", sans-serif';
-                ctx.fillText('Founder, QuranPath', sx, 1020);
+                // Signature ke neeche sirf app ka naam — koi zaati naam nahi
+                ctx.textAlign = 'center'; ctx.direction = 'ltr'; ctx.fillStyle = '#0F4C3A';
+                ctx.textBaseline = 'alphabetic'; ctx.font = '700 30px "Figtree", sans-serif';
+                ctx.fillText('Founder of QuranPath', sx, 975); ctx.textBaseline = 'middle';
 
                 // Disclaimer (frame ke andar, Ref. No. ke neeche, left side)
                 ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -2093,6 +2120,44 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         // App raat ko khuli rahe aur din badal jaye to bhi streak chalti rahe
         document.addEventListener('visibilitychange', () => { if (!document.hidden && localStorage.getItem('isLoggedIn') === 'true' && activeProfile) { updateStreak(); if (typeof updateBadgesUI === 'function') try { updateBadgesUI(); } catch (e) {} } });
         
+        // ===== 🌐 ZUBAAN CHUNEIN =====
+        // App khulte hi ek martaba zubaan chunne ka parda aata hai. Uske baad zubaan
+        // user menu (settings) se badalti hai — header par button nahi rehta.
+        const LANG_CHOSEN = 'fqLangChosen';
+        function langChosen() { try { return localStorage.getItem(LANG_CHOSEN) === '1'; } catch (e) { return true; } }
+        function buildLangPick() {
+            const g = document.getElementById('lpGrid'); if (!g) return;
+            const L = (window.QSLang && QSLang.list) || ['u'];
+            const LB = (window.QSLang && QSLang.labels) || { u: 'اردو' };
+            const cur = (window.QSLang && QSLang.get) ? QSLang.get() : 'u';
+            g.innerHTML = L.map(v => `<button type="button" class="lp-btn${v === cur ? ' on' : ''}" onclick="pickLang('${v}')">${escHTML(LB[v] || v)}</button>`).join('');
+        }
+        function openLangPick() {
+            const o = document.getElementById('langPick'); if (!o) return;
+            buildLangPick();
+            const c = document.getElementById('lpClose'); if (c) c.classList.toggle('hidden', !langChosen());
+            o.classList.remove('hidden');
+        }
+        function closeLangPick() {
+            const o = document.getElementById('langPick'); if (o) o.classList.add('hidden');
+            try { localStorage.setItem(LANG_CHOSEN, '1'); } catch (e) {}
+        }
+        function pickLang(v) {
+            try { QSLang.set(v); } catch (e) {}
+            try { localStorage.setItem(LANG_CHOSEN, '1'); } catch (e) {}
+            closeLangPick();
+            try { if (typeof renderCourse === 'function') renderCourse(); } catch (e) {}
+            try { if (window.FQDailyModal) FQDailyModal(); } catch (e) {}
+        }
+        window.openLangPick = openLangPick;
+        window.closeLangPick = closeLangPick;
+        window.pickLang = pickLang;
+        (function () {
+            const start = () => { if (!langChosen()) openLangPick(); };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 150));
+            else setTimeout(start, 150);
+        })();
+
         if (localStorage.getItem('isLoggedIn') === 'true') {
             if (currentUserName()) { enterApp(); }
             else { ['isLoggedIn', 'userRole', 'userId', 'activeProfile'].forEach(k => localStorage.removeItem(k)); } // purana login: naam ke saath dobara login karein

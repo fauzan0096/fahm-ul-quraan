@@ -206,7 +206,7 @@
 //       (6) ROZ KI YAAD: calendar ka link #aaj par — tap karne par seedha aaj ka sabaq khulta hai.
 //       (7) ARKAN: zubaan ka button ka tooltip (title) bhi chuni hui zubaan mein.
 //       (8) PRIVACY: section numbering theek (9 do dafa tha, ab 10). Calendar ka UID bhi @quranpath.
-const CACHE_NAME = 'quran-ustad-auto-v152';
+const CACHE_NAME = 'quran-ustad-auto-v153';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
@@ -215,6 +215,15 @@ const CACHE_NAME = 'quran-ustad-auto-v152';
 //       Roman/हिंदी jaisa saaf (arkan.css). (3) Arabi (RTL) par wapas ka teer ab → hi rehta hai.
 //       (4) Nahw-Sarf: Arabi zubaan par sabaq RTL/Amiri mein (pehle LTR tha).
 //       (5) Purane naam ki safai: calendar/ICS ki UID ab @quranpath (quraan-ustad nahi).
+// v153: (1) INSTALL THEEK — install ka parda pehle 600ms par khud khul jata tha, jabke browser ka
+//       asli prompt tab tak tayyar nahi hota tha; is liye "Install karein" bekaar tha. Ab parda
+//       sirf tab khulta hai jab prompt tayyar ho, aur user menu se "App install karein" kabhi bhi.
+//       (2) ZUBAAN SIRF PEHLI BAAR — app khulte hi 8 zubaanoN ka parda; uske baad zubaan user menu
+//       (settings) se badalti hai, header par button nahi rehta. (3) HOME PAR 900 ALFAZ SAB SE PEHLE —
+//       course (aaj ke 10 lafz, safar, imtihan) tiles/ayat/tools se upar. (4) SANAD — zaati naam hata
+//       diya, sirf "Founder of QuranPath" aur signature. (5) ARABI SHARH — aam qurani alfaz ki ~120
+//       nayi chhoti Arabi wazahat (course-ar-sharh.js). (6) Nayi file lang-more.js — home ke jo jumle
+//       pehle tarjuma nahi thay (lafz talash, galti batayein, roz ki yaad…) ab mr/ar/fr/es mein.
 // Download ki hui ayat ki recordings (sounds.js) — ye cache kabhi delete nahi karna
 // Audio (azan + nasheed) aur fonts ke alag caches — ye bhi version badalne par delete nahi hote
 const AUDIO_CACHE = 'fq-audio-v1';
@@ -245,6 +254,7 @@ const CORE = [
     './lang-extra.js',
     './tools-lang.js',
     './ui-extra.js',
+    './lang-more.js',
     './dua-lang.js'
 ];
 
@@ -279,6 +289,7 @@ const ASSETS = [
     './sunnat.js',
     './daily-lang.js',
     './lang-extra.js',
+    './lang-more.js',
     './tajweed-lang.js',
     './dua-lang.js',
     './dua.js',
