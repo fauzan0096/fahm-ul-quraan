@@ -455,8 +455,14 @@ if (!window.QS_LITE) {
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-    if (standalone) { lsSet('qsInstalled', '1'); return; }
-    if (lsGet('qsInstalled') === '1') return;
+    // v155 — ASLI GHALTI THEEK: pehle yahan `return` tha. Jis phone par kabhi `qsInstalled`
+    // set ho gaya (ek baar shortcut ban gaya, ya "appinstalled" chal gaya), us par ye poora
+    // module band ho jata tha — yaani `beforeinstallprompt` kabhi pakda hi nahi jata tha aur
+    // user menu ka "App install karein" button bilkul kuch nahi karta tha (window.FQInstall
+    // banta hi nahi tha). Isi wajah se install hamesha "nahi hota" lagta tha.
+    // Ab: module HAMESHA chalta hai; sirf apne aap khulne wala parda band rehta hai.
+    if (standalone) lsSet('qsInstalled', '1');
+    else if (lsGet('qsInstalled') === '1') lsSet('qsInstalled', '0');   // browser tab hai — purana flag jhoota hai
 
     var SNOOZE_MS = 24 * 60 * 60 * 1000; // 1 din
     function snoozed() {
@@ -467,6 +473,9 @@ if (!window.QS_LITE) {
     var ua = navigator.userAgent || '';
     var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var isAndroid = /android/i.test(ua);
+    // PWA install sirf Chrome / Samsung Internet kara sakte hain — UC Browser, Opera Mini,
+    // Firefox Android isko support nahi karte (wahan "Install app" ka menu hi nahi milta).
+    var chromeLike = /Chrome\/\d/.test(ua) || /SamsungBrowser/.test(ua);
     // Facebook / Instagram / WhatsApp / Snapchat / Line etc. ke andar ka browser — yahan install nahi hota
     var inApp = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|MicroMessenger|Twitter|; wv\)|GSA\//i.test(ua);
     // iPhone par sirf Safari install karwa sakta hai
@@ -545,6 +554,15 @@ if (!window.QS_LITE) {
         if (!root) return;
         stepsEl.innerHTML = '';
         mainBtn.style.display = '';
+        if (standalone) {
+            // Pehle se home screen wali app mein hain — yahan install ka koi matlab nahi
+            titleEl.textContent = 'App pehle se install hai';
+            msgEl.textContent = 'Aap abhi home screen wali app mein hain — install ki koi zaroorat nahi.';
+            perks(false);
+            mainBtn.style.display = 'none';
+            laterBtn.textContent = 'Theek hai';
+            return;
+        }
         if (inApp) {
             titleEl.textContent = 'Browser mein kholein';
             msgEl.textContent = 'Is browser mein install nahi ho sakta. Chrome / Safari mein kholne par install ka button milega.';
@@ -557,6 +575,11 @@ if (!window.QS_LITE) {
             msgEl.textContent = 'Safari mein ye 3 kaam karein:';
             stepsEl.innerHTML = '<ol><li>Neeche <b>Share ⬆️</b> dabayen</li><li><b>"Add to Home Screen"</b> chunein</li><li><b>Add</b> dabayen</li></ol>';
             mainBtn.textContent = 'Samajh gaya 👍';
+        } else if (isAndroid && !chromeLike) {
+            // UC / Opera Mini / Firefox: in browsers mein install ka option hota hi nahi
+            titleEl.textContent = 'Chrome mein kholein';
+            msgEl.textContent = 'Is browser mein app install nahi hoti. Chrome (ya Samsung Internet) mein kholne par install ho jayegi.';
+            mainBtn.textContent = '🌐 Chrome mein kholein';
         } else if (deferred) {
             mainBtn.textContent = '📲 Install karein';
         } else {
@@ -577,24 +600,31 @@ if (!window.QS_LITE) {
             return;
         }
         if (inApp && isAndroid) { openInChrome(); return; }
+        if (isAndroid && !chromeLike) { openInChrome(); return; }   // UC/Opera/Firefox: Chrome mein le chalo
         if (inApp || iosNotSafari) { copyLink(); return; }
         if (isIOS) { later(); return; }
-        // Android/desktop jahan native prompt abhi tayyar nahi
-        titleEl.textContent = 'Menu se install karein';
-        msgEl.textContent = '';
+        // Android/desktop: browser ka asli prompt abhi tayyar nahi — Chrome ka seedha tareeqa
+        titleEl.textContent = 'Chrome ke menu se install karein';
+        msgEl.textContent = 'Upar ke 3 nuqte (⋮) dabayein, phir "Install app" ya "Add to Home screen" chunein.';
         perks(false);
-        stepsEl.innerHTML = '<div data-lbh="instsp"><ol><li>Browser ka menu <b>⋮</b> kholein</li><li><b>"Install app"</b> ya <b>"Add to Home screen"</b> chunein</li></ol></div>';
-        mainBtn.style.display = 'none';
+        stepsEl.innerHTML = '<div data-lbh="instsp"><ol><li>Chrome mein upar <b>⋮</b> (3 nuqte) dabayein</li><li><b>Install app</b> ya <b>Add to Home screen</b> chunein</li><li><b>Install / Add</b> dabayein — icon home screen par aa jayega</li></ol></div>';
+        mainBtn.style.display = '';
+        mainBtn.textContent = '🔄 Phir se check karein';   // jab asli prompt aa jaye to yehi install kar dega
         laterBtn.textContent = 'Theek hai';
     }
 
     function perks(show) { var p = document.getElementById('qsInstPerks'); if (p) p.style.display = show ? '' : 'none'; }
 
     function openInChrome() {
-        var u = location.href.replace(/^https?:\/\//, '');
-        var scheme = location.protocol.replace(':', '');
-        location.href = 'intent://' + u + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
-        setTimeout(copyLink, 1200); // intent na chale to link copy ho jaye
+        // Chrome seedha kholein; na khule to wahi link copy ho jaye (taake user khud paste kare)
+        var url = location.href;
+        var u = url.replace(/^https?:\/\//, '');
+        var scheme = location.protocol.replace(':', '') || 'https';
+        try {
+            location.href = 'intent://' + u + '#Intent;scheme=' + scheme +
+                ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+        } catch (e) {}
+        setTimeout(copyLink, 1500); // intent na chale to link copy ho jaye
     }
 
     function copyLink() {

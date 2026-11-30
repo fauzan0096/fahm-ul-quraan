@@ -213,7 +213,14 @@
 //       سحاب، برق، رعد، ثمر، شجر، عنب، تين، أمّ، رجال، ذرية، قبيلة، كفر، شرك، إثم، خطيئة،
 //       إمام، أمة، aur purani خوف/صبر bhi). Jahan wazahat asal kitab se li gayi wahan
 //       matlab ke saath kitab ka naam bhi likha hai (jaise "(المفردات)").
-const CACHE_NAME = 'quran-ustad-auto-v154';
+// v155: ANDROID PAR INSTALL THEEK — app.js ke install module mein shuru hi mein `return` tha,
+//       is liye jis phone par kabhi qsInstalled flag set ho gaya us par beforeinstallprompt
+//       kabhi pakda nahi jata tha aur "App install karein" button kuch nahi karta tha
+//       (window.FQInstall banta hi nahi tha). Ab module hamesha chalta hai. Saath hi:
+//       (1) Chrome/Samsung Internet ke ilawa (UC, Opera Mini, Firefox) par saaf paigham +
+//       "Chrome mein kholein"; (2) asli prompt na aaye to Chrome ke ⋮ menu ka 3-step tareeqa
+//       aur "Phir se check karein" button; (3) stand-alone app ke andar "pehle se install hai".
+const CACHE_NAME = 'quran-ustad-auto-v155';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
