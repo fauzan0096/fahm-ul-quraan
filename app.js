@@ -1085,6 +1085,7 @@ if (!window.QS_LITE) {
         zubaan: ['زبان بدلیں', 'Zubaan badlein', 'ज़बान बदलें', 'Change language'],
         install: ['ایپ انسٹال کریں', 'App install karein', 'ऐप इंस्टॉल करें', 'Install app'],
         moretools: ['مزید ٹولز دکھائیں ▾', 'Aur tools dikhayein ▾', 'और टूल्स दिखाएँ ▾', 'Show more tools ▾'],
+        about: ['ایپ کے بارے میں', 'App ke baare mein', 'ऐप के बारे में', 'About app'],
         goal: ['آج کا مقصد', 'Aaj ka Maqsad', 'आज का मक़सद', 'Today\u2019s Goal'],
         yaad: ['روز کی یاد دہانی', 'Roz ki yaad', 'रोज़ की याद', 'Daily Reminder'],
         quranmajeed: ['قرآن مجید', 'Quran Majeed', 'क़ुरआन मजीद', 'The Holy Quran'],
@@ -1677,7 +1678,17 @@ if (!window.QS_LITE) {
 // ==========================================================
 (function () {
     'use strict';
-    var KEY = 'qsOnboarded_v1';
+    // v157 — ASLI GHALTI THEEK: pehle ye flag DEVICE ka tha ('qsOnboarded_v1'), is liye ek baar
+    // dekhne ke baad dobara KABHI nahi aata tha — naya user bane, ya app uninstall kar ke dobara
+    // install karein, tab bhi nahi (Chrome PWA ka data uninstall par nahi mitata). Isi liye aapko
+    // lagta tha ke taaruf wala page aana band ho gaya hai.
+    // Ab flag har PROFILE (naam) ka alag hai, is liye har naya user apna taaruf dekhega.
+    function onboardKey() {
+        var p = '';
+        try { p = localStorage.getItem('activeProfile') || ''; } catch (e) {}
+        return 'qsOnboarded_v2_' + (p || 'guest');
+    }
+    var KEY = onboardKey();
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -1705,8 +1716,62 @@ if (!window.QS_LITE) {
         }
     ];
 
-    function show(callback) {
-        if (lsGet(KEY) === '1') { if (callback) callback(); return; }
+    /* Taaruf ke slides — 8 zubaanein. Jab user zubaan badalta hai to ye bhi usi zubaan mein.
+       Har entry: [unwan, matn]. */
+    var OB_L = {
+        u: [['قرآن پاتھ میں خوش آمدید', 'قرآن کے ۹۰۰ الفاظ، نماز کی دعائیں، تجوید — سب ایک جگہ، آسان زبان میں۔ روز صرف ۱۰ منٹ، ۹۰ دن میں پورا کورس۔'],
+            ['روز ۱۰ لفظ، ۹۰ دن میں ۹۰۰', 'ہر دن قرآن کے ۱۰ نئے الفاظ۔ ہر لفظ کے ساتھ مشق، تفصیل اور اس آیت کا حوالہ جس میں وہ لفظ آیا ہے۔ امتحان پاس کر کے اگلا دن کھولیں۔'],
+            ['قاری مشاری کی اصل آواز', 'ہر لفظ، ہر دعا، ہر آیت — اصل قاری کی ریکارڈنگ سے سنیں۔ آف لائن بھی سن سکتے ہیں۔'],
+            ['چلیں شروع کریں', 'اللہ آپ کو علم سے نوازے، سمجھ عطا فرمائے اور عمل کی توفیق دے۔ آمین۔']],
+        ro: [['QuranPath mein khush aamdeed', 'Quran ke 900 lafz, namaz ki duaein, tajweed — sab ek jagah, aasan zubaan mein. Sirf 10 minute roz, 90 din mein poora course.'],
+            ['Roz 10 lafz, 90 din mein 900', 'Har din 10 naye Quran ke alfaz. Har lafz ke saath mashq, tafseel, aur us ayat ka hawala jisme wo lafz aaya hai. Exam pass karke agla din kholein.'],
+            ['Qari Mishary ki asli awaaz', 'Har lafz, har dua, har ayat — asli Qari ki recording se suno. Offline bhi sun sakte hain.'],
+            ['Chalo shuru karein', 'Allah aapko ilm se nawaze, samajh ata farmaye, aur amal ki taufeeq de. Ameen.']],
+        hi: [['क़ुरआन पाथ में ख़ुश आमदीद', 'क़ुरआन के 900 शब्द, नमाज़ की दुआएँ, तजवीद — सब एक जगह, आसान भाषा में। रोज़ सिर्फ़ 10 मिनट, 90 दिन में पूरा कोर्स।'],
+            ['रोज़ 10 शब्द, 90 दिन में 900', 'हर दिन क़ुरआन के 10 नए शब्द। हर शब्द के साथ अभ्यास, तफ़सील और उस आयत का हवाला जिसमें वह शब्द आया है। परीक्षा पास कर के अगला दिन खोलें।'],
+            ['क़ारी मिशारी की असली आवाज़', 'हर शब्द, हर दुआ, हर आयत — असली क़ारी की रिकॉर्डिंग से सुनें। ऑफ़लाइन भी सुन सकते हैं।'],
+            ['चलिए शुरू करें', 'अल्लाह आपको इल्म से नवाज़े, समझ अता फ़रमाए और अमल की तौफ़ीक़ दे। आमीन।']],
+        en: [['Welcome to QuranPath', '900 Quranic words, prayer duas, tajweed — all in one place, in easy language. Just 10 minutes a day, the whole course in 90 days.'],
+            ['10 words a day, 900 in 90 days', 'Ten new Quranic words every day. Each word comes with practice, an explanation, and the verse where it appears. Pass the exam to open the next day.'],
+            ['The real voice of Qari Mishary', 'Every word, every dua, every verse — from the real Qari\u2019s recording. Works offline too.'],
+            ['Let us begin', 'May Allah bless you with knowledge, grant you understanding, and enable you to act. Ameen.']],
+        mr: [['कुरआन पाथमध्ये स्वागत', 'कुरआनचे ९०० शब्द, नमाजाच्या दुआ, तजवीद — सर्व एकाच ठिकाणी, सोप्या भाषेत. दिवसाला फक्त १० मिनिटे, ९० दिवसांत पूर्ण कोर्स.'],
+            ['रोज १० शब्द, ९० दिवसांत ९००', 'दररोज कुरआनचे १० नवे शब्द. प्रत्येक शब्दासोबत सराव, तपशील आणि तो शब्द ज्या आयतीत आला तिचा संदर्भ. परीक्षा उत्तीर्ण होऊन पुढचा दिवस उघडा.'],
+            ['कारी मिशारी यांचा खरा आवाज', 'प्रत्येक शब्द, प्रत्येक दुआ, प्रत्येक आयत — खऱ्या कारीच्या रेकॉर्डिंगमधून ऐका. ऑफलाइनही ऐकू शकता.'],
+            ['चला सुरू करूया', 'अल्लाह तुम्हाला ज्ञान दे, समज दे आणि आमल करण्याची तौफीक दे. आमीन.']],
+        ar: [['مرحبًا بك في قرآن باث', '٩٠٠ كلمة قرآنية، وأدعية الصلاة، والتجويد — في مكان واحد بلغة سهلة. عشر دقائق يوميًا، والدورة كاملة في ٩٠ يومًا.'],
+            ['١٠ كلمات يوميًا، ٩٠٠ في ٩٠ يومًا', 'عشر كلمات قرآنية جديدة كل يوم، ومع كل كلمة تدريب وبيان والآية التي وردت فيها. اجتز الاختبار ليُفتح لك اليوم التالي.'],
+            ['صوت القارئ مشاري الحقيقي', 'كل كلمة وكل دعاء وكل آية — من تسجيل القارئ الأصلي. ويعمل دون إنترنت أيضًا.'],
+            ['لنبدأ', 'نسأل الله أن يرزقك العلم والفهم والعمل. آمين.']],
+        fr: [['Bienvenue dans QuranPath', '900 mots coraniques, invocations de la prière, tajwid — au même endroit, en langage simple. 10 minutes par jour, tout le cours en 90 jours.'],
+            ['10 mots par jour, 900 en 90 jours', 'Dix nouveaux mots coraniques chaque jour. Chaque mot avec un exercice, une explication et le verset où il apparaît. Réussissez l\u2019examen pour ouvrir le jour suivant.'],
+            ['La vraie voix du Qari Mishary', 'Chaque mot, chaque invocation, chaque verset — depuis l\u2019enregistrement du vrai Qari. Fonctionne aussi hors ligne.'],
+            ['Commençons', 'Qu\u2019Allah vous accorde la science, la compréhension et la capacité d\u2019agir. Amin.']],
+        es: [['Bienvenido a QuranPath', '900 palabras del Corán, súplicas de la oración, tajwid — todo en un lugar, en lenguaje sencillo. Solo 10 minutos al día, el curso completo en 90 días.'],
+            ['10 palabras al día, 900 en 90 días', 'Diez nuevas palabras coránicas cada día. Cada palabra con práctica, una explicación y el versículo donde aparece. Aprueba el examen para abrir el día siguiente.'],
+            ['La voz real del Qari Mishary', 'Cada palabra, cada súplica, cada versículo — desde la grabación del Qari real. También funciona sin conexión.'],
+            ['Empecemos', 'Que Allah te conceda conocimiento, entendimiento y la capacidad de actuar. Amín.']]
+    };
+    var OB_W = {   // skip, agla, shuru
+        u: ['چھوڑ دیں', 'آگے →', '🤲 شروع کریں'],
+        ro: ['Skip', 'Agla →', '🤲 Shuru Karein'],
+        hi: ['छोड़ दें', 'आगे →', '🤲 शुरू करें'],
+        en: ['Skip', 'Next →', '🤲 Start'],
+        mr: ['वगळा', 'पुढे →', '🤲 सुरू करा'],
+        ar: ['تخطٍّ', 'التالي →', '🤲 ابدأ'],
+        fr: ['Passer', 'Suivant →', '🤲 Commencer'],
+        es: ['Omitir', 'Siguiente →', '🤲 Empezar']
+    };
+    function obLang() {
+        var v = 'u';
+        try { if (window.QSLang && QSLang.get) v = QSLang.get() || 'u'; } catch (e) {}
+        return OB_L[v] ? v : 'en';
+    }
+    function slideText(i) { var L = obLang(), s = OB_L[L][i]; return s || OB_L.en[i]; }
+    function obT(k) { var w = OB_W[obLang()] || OB_W.en; return k === 'skip' ? w[0] : k === 'next' ? w[1] : w[2]; }
+
+    function show(callback, force) {
+        if (!force && lsGet(KEY) === '1') { if (callback) callback(); return; }
 
         var current = 0;
 
@@ -1825,18 +1890,19 @@ if (!window.QS_LITE) {
         // ---------- HTML ----------
         var el = document.createElement('div');
         el.id = 'qsOnb';
-        var slidesHTML = SLIDES.map(function (s) {
+        var slidesHTML = SLIDES.map(function (s, i) {
+            var t = slideText(i);
             return '<div class="qs-onb-slide">' +
                 '<div class="qs-onb-ic' + (s.isArabic ? ' ar' : '') + '">' + s.icon + '</div>' +
-                '<h2 class="qs-onb-title">' + s.title + '</h2>' +
-                '<p class="qs-onb-text">' + s.text + '</p>' +
+                '<h2 class="qs-onb-title">' + t[0] + '</h2>' +
+                '<p class="qs-onb-text">' + t[1] + '</p>' +
                 '</div>';
         }).join('');
 
         el.innerHTML =
             '<div class="qs-onb-top">' +
                 '<img class="qs-onb-logo" src="icon-192.png" alt="" onerror="this.style.display=\'none\'">' +
-                '<button class="qs-onb-skip" id="qsOnbSkip" type="button">Skip</button>' +
+                '<button class="qs-onb-skip" id="qsOnbSkip" type="button">' + obT('skip') + '</button>' +
             '</div>' +
             '<div class="qs-onb-slides" id="qsOnbSlides">' + slidesHTML + '</div>' +
             '<div class="qs-onb-bottom">' +
@@ -1845,7 +1911,7 @@ if (!window.QS_LITE) {
                 '</div>' +
                 '<div class="qs-onb-btns">' +
                     '<button class="qs-onb-btn back" id="qsOnbBack" type="button" disabled>←</button>' +
-                    '<button class="qs-onb-btn next" id="qsOnbNext" type="button">Agla →</button>' +
+                    '<button class="qs-onb-btn next" id="qsOnbNext" type="button">' + obT('next') + '</button>' +
                 '</div>' +
             '</div>';
 
@@ -1863,7 +1929,7 @@ if (!window.QS_LITE) {
             slides.style.transform = 'translateX(-' + (current * 100) + '%)';
             dots.forEach(function (d, k) { d.classList.toggle('on', k === current); });
             backBtn.disabled = current === 0;
-            nextBtn.textContent = current === SLIDES.length - 1 ? '🤲 Shuru Karein' : 'Agla →';
+            nextBtn.textContent = current === SLIDES.length - 1 ? obT('start') : obT('next');
         }
 
         function done() {

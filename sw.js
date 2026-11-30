@@ -226,7 +226,13 @@
 //       rakha aur khali jagah par 14 naye lafz aa gaye jo poore course mein nahi thay:
 //       نعمة، خير، كثير، قليل، قريب، جميل، حكمة، أمة، فتنة، قدر، عزم، أثر، ميراث، عصر —
 //       inka tarjuma 8 zubaanoN mein (course.js + course-lang.js). Total 900 lafz hi hain.
-const CACHE_NAME = 'quran-ustad-auto-v156';
+// v157: TAARUF (welcome slides) WAPAS — flag pehle device ka tha ('qsOnboarded_v1'), is liye ek
+//       baar dekhne ke baad naya user / naya install par bhi nahi aata tha (Chrome PWA ka data
+//       uninstall par nahi mitata). Ab har profile ka apna flag hai + user menu mein "App ke
+//       baare mein" se kabhi bhi khul sakta hai + ?reset=1 se saaf hota hai. Slides aur unke
+//       button (Skip/Agla/Shuru) ab 8 zubaanoN mein. Saath hi ?langcheck=1 — jo jumla tarjuma
+//       nahi hua wo fehrist ki shakl mein dikh jata hai.
+const CACHE_NAME = 'quran-ustad-auto-v157';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab

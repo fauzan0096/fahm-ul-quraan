@@ -11,6 +11,8 @@
     try{localStorage.removeItem('qsInstalled');localStorage.removeItem('qsInstallSnooze');}catch(e){}
     var jobs=[];
     try{localStorage.removeItem('qsInstalled');localStorage.removeItem('qsInstallSnooze');}catch(e){} // install popup dobara aaye
+    // taaruf (welcome slides) bhi dobara dikhe — profile wale flag saaf karo
+    try{Object.keys(localStorage).forEach(function(k){ if(k.indexOf('qsOnboarded')===0) localStorage.removeItem(k); });}catch(e){}
     try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));}));}catch(e){}
     try{if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('quran-ustad-auto')===0;}).map(function(n){return caches.delete(n);}));}));}catch(e){}
     var go=function(){location.replace(location.pathname);};
@@ -422,6 +424,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                         <div class="user-drop-info">Profile: <b id="userDropProfile">-</b><br><small>Role: <span id="userDropRole">-</span></small><div id="userDropStk" class="stk-big-row"></div></div>
                         <button class="ud-switch" onclick="openLangPick()">🌐 <span data-lb="zubaan">Zubaan badlein</span></button>
                         <button class="ud-shop" onclick="if(window.FQInstall)FQInstall.open()">📲 <span data-lb="install">App install karein</span></button>
+                        <button class="ud-shop" onclick="if(window.QSOnboarding)QSOnboarding.show(null,true); document.getElementById('userDrop').classList.add('hidden');">ℹ️ <span data-lb="about">App ke baare mein</span></button>
                         <button class="ud-shop" onclick="window.NS&&NS.open()"><i class="qi" data-qi="arkan" style="font-size:1.25em;vertical-align:-.25em;margin-inline-end:.3em"></i><span data-lb="namazhisab">Namaz ka Hisaab</span></button>
                         <button class="ud-shop" onclick="FQBackup.open()">💾 <span data-lb="backup">Backup / Restore</span></button>
                         <button class="ud-cert" onclick="handleCertificateClick()">🏆 <span data-lb="cert">Completion Certificate</span></button>
@@ -2166,6 +2169,44 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         window.openLangPick = openLangPick;
         window.closeLangPick = closeLangPick;
         window.pickLang = pickLang;
+
+        // ===== 🔍 ZUBAAN KI JAANCH (?langcheck=1) =====
+        // App ke andar jo bhi Roman lafz kisi zubaan mein tarjuma nahi hua, wo yahan fehrist
+        // ban kar dikhta hai — taake ek ek kar ke sab theek kiya ja sake. Aam user ko nazar
+        // nahi aata (sirf link ke aakhir mein ?langcheck=1 lagane par chalta hai).
+        (function () {
+            if (!/[?&]langcheck=1/.test(location.search)) return;
+            setTimeout(function () {
+                if (!window.QSLang || !QSLang.get) return;
+                var v = QSLang.get();
+                if (v === 'ro') { alert('Pehle Roman ke ilawa koi zubaan chuniye — Roman par tarjuma nahi hota.'); return; }
+                var out = [], seen = {};
+                var w = document.createTreeWalker(document.body, 4), n;
+                while ((n = w.nextNode())) {
+                    var p = n.parentElement;
+                    if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE)$/.test(p.tagName)) continue;
+                    if (p.closest('[data-noi18n],.ar,#langPick')) continue;
+                    var t = (n.nodeValue || '').replace(/\s+/g, ' ').trim();
+                    if (t.length < 2 || !/[A-Za-z]/.test(t)) continue;
+                    var tr = '';
+                    try { tr = QSLang.tr(t); } catch (e) { tr = t; }
+                    if (tr !== t) continue;                 // tarjuma mil gaya
+                    if (seen[t]) continue;
+                    seen[t] = 1; out.push(t);
+                }
+                var box = document.createElement('div');
+                box.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#0A2E24;color:#fff;padding:16px 16px 90px;overflow:auto;font:13px/1.7 system-ui,sans-serif';
+                box.innerHTML = '<h3 style="color:#D9B65A;margin:0 0 4px">Tarjuma baqi — ' + out.length + '</h3>' +
+                    '<div style="opacity:.7;font-size:12px;margin-bottom:10px">Ye Roman jumle chuni hui zubaan mein nahi badle. Screenshot bhej dein.</div>' +
+                    '<pre style="white-space:pre-wrap;font-size:12px;margin:0">' + out.map(function (x) { return '• ' + x; }).join('\n') + '</pre>';
+                var b = document.createElement('button');
+                b.textContent = 'Band karein';
+                b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;min-height:52px;border:none;border-radius:14px;background:#D9B65A;color:#2A2008;font-weight:700;font-size:16px;cursor:pointer';
+                b.onclick = function () { box.remove(); };
+                box.appendChild(b);
+                document.body.appendChild(box);
+            }, 1500);
+        })();
         (function () {
             const start = () => { if (!langChosen()) openLangPick(); };
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 150));

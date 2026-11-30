@@ -67,10 +67,10 @@
 
   /* lb = app.js ki LB list ke naye labels */
   var LB = {
-    mr: { zubaan: 'भाषा बदला', install: 'अ‍ॅप इन्स्टॉल करा', moretools: 'आणखी साधने पहा ▾' },
-    ar: { zubaan: 'تغيير اللغة', install: 'ثبّت التطبيق', moretools: 'المزيد من الأدوات ▾' },
-    fr: { zubaan: 'Changer de langue', install: 'Installer l’application', moretools: 'Plus d’outils ▾' },
-    es: { zubaan: 'Cambiar idioma', install: 'Instalar la app', moretools: 'Más herramientas ▾' }
+    mr: { zubaan: 'भाषा बदला', install: 'अ‍ॅप इन्स्टॉल करा', moretools: 'आणखी साधने पहा ▾', about: 'अ‍ॅपबद्दल' },
+    ar: { zubaan: 'تغيير اللغة', install: 'ثبّت التطبيق', moretools: 'المزيد من الأدوات ▾', about: 'عن التطبيق' },
+    fr: { zubaan: 'Changer de langue', install: 'Installer l’application', moretools: 'Plus d’outils ▾', about: 'À propos' },
+    es: { zubaan: 'Cambiar idioma', install: 'Instalar la app', moretools: 'Más herramientas ▾', about: 'Acerca de' }
   };
 
   Object.keys(DICT).forEach(function (v) {
