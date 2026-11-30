@@ -206,7 +206,14 @@
 //       (6) ROZ KI YAAD: calendar ka link #aaj par — tap karne par seedha aaj ka sabaq khulta hai.
 //       (7) ARKAN: zubaan ka button ka tooltip (title) bhi chuni hui zubaan mein.
 //       (8) PRIVACY: section numbering theek (9 do dafa tha, ab 10). Calendar ka UID bhi @quranpath.
-const CACHE_NAME = 'quran-ustad-auto-v153';
+// v154: ARABI SHARH MAKTABA SHAMELA SE MILAI GAYI — apni library ki kitabon se
+//       «المفردات في غريب القرآن» (الراغب الأصفهاني، ت ٥٠٢هـ)، «غريب القرآن» (ابن قتيبة)،
+//       «غريب القرآن/نزهة القلوب» (السجستاني)، «السراج في بيان غريب القرآن» (الخضيري).
+//       22 lafz ki wazahat asal kitab ke apne alfaaz se theek ki gayi (أرض، بحر، نهر، شمس،
+//       سحاب، برق، رعد، ثمر، شجر، عنب، تين، أمّ، رجال، ذرية، قبيلة، كفر، شرك، إثم، خطيئة،
+//       إمام، أمة، aur purani خوف/صبر bhi). Jahan wazahat asal kitab se li gayi wahan
+//       matlab ke saath kitab ka naam bhi likha hai (jaise "(المفردات)").
+const CACHE_NAME = 'quran-ustad-auto-v154';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
