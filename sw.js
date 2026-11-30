@@ -220,7 +220,13 @@
 //       (1) Chrome/Samsung Internet ke ilawa (UC, Opera Mini, Firefox) par saaf paigham +
 //       "Chrome mein kholein"; (2) asli prompt na aaye to Chrome ke ⋮ menu ka 3-step tareeqa
 //       aur "Phir se check karein" button; (3) stand-alone app ke andar "pehle se install hai".
-const CACHE_NAME = 'quran-ustad-auto-v155';
+// v156: COURSE ME DUPLICATE LAFZ KHATAM — jo lafz do baar aa rahe thay (يوم/يومِ، صراط/الصراط،
+//       الله/اللهَ، غفور/غفورٌ، سميع/سميعٌ، العليّ/العليُّ، الحيّ/حيّ، الناس/ناس، حمد/الحمدُ،
+//       الرسول/رسول، واغفر/اغفر، وأطيعوا/أطيعوا، واذكروا/اذكروا، حافظ/الحفيظ) un mein se ek
+//       rakha aur khali jagah par 14 naye lafz aa gaye jo poore course mein nahi thay:
+//       نعمة، خير، كثير، قليل، قريب، جميل، حكمة، أمة، فتنة، قدر، عزم، أثر، ميراث، عصر —
+//       inka tarjuma 8 zubaanoN mein (course.js + course-lang.js). Total 900 lafz hi hain.
+const CACHE_NAME = 'quran-ustad-auto-v156';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab

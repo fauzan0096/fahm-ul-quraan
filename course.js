@@ -27,18 +27,18 @@ const courseData = [
     { day: 2, words: [
         {a: "بِ",r: "Bi",u: "ساتھ",u_ro: "Saath",u_hi: "साथ",u_en: "With, by",m: "بِ",t: "کے ذریعے",t_ro: "Ke zariye",t_hi: "के ज़रिए",t_en: "By means of"},
         {a: "بِسْمِ",r: "Bismi",u: "نام سے",u_ro: "Naam se",u_hi: "नाम से",u_en: "In the name of",m: "بِسْمِ اللَّهِ",t: "شروعات",t_ro: "Shuruaat",t_hi: "शुरुआत",t_en: "Beginning"},
-        {a: "حَمْد",r: "Hamd",u: "حمد",u_ro: "Hamd",u_hi: "हम्द",u_en: "Praise",m: "الْحَمْدُ",t: "تعریف",t_ro: "Taareef",t_hi: "तारीफ़",t_en: "Praise"},
+        {a: "نِعْمَة",r: "Ni'mah",u: "نعمت",u_ro: "Nemat",u_hi: "नेमत",u_en: "Favour, blessing",m: "نِعْمَةَ اللَّهِ",t: "اللہ کی نعمت",t_ro: "Allah ki nemat",t_hi: "अल्लाह की नेमत",t_en: "Allah's favour"},
         {a: "الْحَمْدُ",r: "Alhamdu",u: "تمام تعریفیں",u_ro: "Tamaam taareefein",u_hi: "तमाम तारीफ़ें",u_en: "All praise",m: "الْحَمْدُ لِلَّهِ",t: "سورہ فاتحہ",t_ro: "Surah Fatiha",t_hi: "सूरह फ़ातिहा",t_en: "From Surah Al-Fatiha"},
         {a: "لِلَّهِ",r: "Lillahi",u: "اللہ کے لیے",u_ro: "Allah ke liye",u_hi: "अल्लाह के लिए",u_en: "For Allah",m: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",t: "سب تعریف اللہ کے لیے جو سارے جہانوں کا رب ہے",t_ro: "Sab taareef Allah ke liye jo saare jahaanon ka Rabb hai",t_hi: "सब तारीफ़ अल्लाह के लिए जो सारे जहानों का रब है",t_en: "All praise is for Allah, Lord of the worlds"},
         {a: "لِ",r: "Li",u: "کے لیے",u_ro: "Ke liye",u_hi: "के लिए",u_en: "For, to",m: "لِ",t: "کے لیے",t_ro: "Ke liye",t_hi: "के लिए",t_en: "For"},
         {a: "يَوْم",r: "Yawm",u: "دن",u_ro: "Din",u_hi: "दिन",u_en: "Day",m: "الْيَوْمَ",t: "دن",t_ro: "Din",t_hi: "दिन",t_en: "Day"},
-        {a: "يَوْمِ",r: "Yawmi",u: "دن",u_ro: "Din",u_hi: "दिन",u_en: "Day (of)",m: "يَوْمِ الدِّينِ",t: "قیامت",t_ro: "Qayaamat",t_hi: "क़यामत",t_en: "Judgment Day"},
+        {a: "خَيْر",r: "Khayr",u: "بھلائی، بہتر",u_ro: "Bhalaai, behtar",u_hi: "भलाई, बेहतर",u_en: "Good, better",m: "خَيْرٌ لَّكُمْ",t: "تمہارے لیے بہتر",t_ro: "Tumhare liye behtar",t_hi: "तुम्हारे लिए बेहतर",t_en: "Better for you"},
         {a: "وَ",r: "Wa",u: "اور",u_ro: "Aur",u_hi: "और",u_en: "And",m: "وَ",t: "اور",t_ro: "Aur",t_hi: "और",t_en: "And"},
         {a: "اسْتَعَانَ",r: "Ista'aana",u: "مدد مانگی",u_ro: "Madad maangi",u_hi: "मदद माँगी",u_en: "He sought help",m: "إِيَّاكَ نَسْتَعِينُ",t: "مدد مانگنا",t_ro: "Madad maangna",t_hi: "मदद माँगना",t_en: "To seek help"}
     ] },
     { day: 3, words: [
         {a: "اهْدِنَا",r: "Ihdinaa",u: "ہمیں ہدایت دے",u_ro: "Hamein hidaayat de",u_hi: "हमें हिदायत दे",u_en: "Guide us!",m: "اهْدِنَا",t: "ہدایت",t_ro: "Hidaayat",t_hi: "हिदायत",t_en: "Guide us"},
-        {a: "الصِّرَاطَ",r: "As-Siraata",u: "راستہ",u_ro: "Raasta",u_hi: "रास्ता",u_en: "The path",m: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",t: "ہمیں سیدھا راستہ دکھا",t_ro: "Hamein seedha raasta dikha",t_hi: "हमें सीधा रास्ता दिखा",t_en: "Guide us to the straight path"},
+        {a: "كَثِير",r: "Katheer",u: "بہت، زیادہ",u_ro: "Bahut, zyaada",u_hi: "बहुत, ज़्यादा",u_en: "Many, much",m: "ذِكْرًا كَثِيرًا",t: "بہت زیادہ ذکر",t_ro: "Bahut zyaada zikr",t_hi: "बहुत ज़्यादा ज़िक्र",t_en: "Abundant remembrance"},
         {a: "صِرَاط",r: "Siraat",u: "سیدھا راستہ",u_ro: "Seedha raasta",u_hi: "सीधा रास्ता",u_en: "Straight path",m: "الصِّرَاطَ",t: "راستہ",t_ro: "Raasta",t_hi: "रास्ता",t_en: "Path"},
         {a: "الَّذِينَ",r: "Alladheena",u: "جو لوگ",u_ro: "Jo log",u_hi: "जो लोग",u_en: "Those who",m: "الَّذِينَ",t: "جو لوگ",t_ro: "Jo log",t_hi: "जो लोग",t_en: "Those who"},
         {a: "أَنْعَمَ",r: "An'ama",u: "نعمت دی",u_ro: "Nemat di",u_hi: "नेमत दी",u_en: "He bestowed",m: "أَنْعَمْتَ عَلَيْهِمْ",t: "نعمت دینا",t_ro: "Nemat dena",t_hi: "नेमत देना",t_en: "To bestow"},
@@ -57,7 +57,7 @@ const courseData = [
         {a: "أَبْكَم",r: "Abkam",u: "گونگا",u_ro: "Goonga",u_hi: "गूँगा",u_en: "Mute",m: "صُمٌّ بُكْمٌ عُمْيٌ",t: "گونگا",t_ro: "Goonga",t_hi: "गूँगा",t_en: "Mute"},
         {a: "أَصَابِع",r: "Asaabi'",u: "انگلیاں",u_ro: "Ungliyaan",u_hi: "उँगलियाँ",u_en: "Fingers",m: "الْأَصَابِعُ",t: "انگلی",t_ro: "Ungli",t_hi: "उँगली",t_en: "Finger"},
         {a: "الْمُحِيط",r: "Al-Muheet",u: "سب کو گھیرنے والا",u_ro: "Sab ko gherne wala",u_hi: "सब को घेरने वाला",u_en: "All-Encompassing",m: "وَاللَّهُ مِن وَرَائِهِم مُّحِيطٌ",t: "احاطہ کرنے والا",t_ro: "Ihaata karne wala",t_hi: "इहाता करने वाला",t_en: "Encompassing all"},
-        {a: "اللَّهَ",r: "Allaha",u: "اللہ",u_ro: "Allah",u_hi: "अल्लाह",u_en: "Allah",m: "عَلَىٰ كُلِّ شَيْءٍ",t: "قدرت",t_ro: "Qudrat",t_hi: "क़ुदरत",t_en: "Power"},
+        {a: "قَلِيل",r: "Qaleel",u: "تھوڑا",u_ro: "Thoda",u_hi: "थोड़ा",u_en: "Little, few",m: "قَلِيلًا مَّا تَذَكَّرُونَ",t: "بہت کم نصیحت لیتے ہو",t_ro: "Bahut kam naseehat lete ho",t_hi: "बहुत कम नसीहत लेते हो",t_en: "Little do you remember"},
         {a: "النَّاسُ",r: "An-Naasu",u: "لوگ",u_ro: "Log",u_hi: "लोग",u_en: "The people",m: "يَا أَيُّهَا النَّاسُ",t: "پکار",t_ro: "Pukaar",t_hi: "पुकार",t_en: "Address"}
     ] },
     { day: 5, words: [
@@ -128,7 +128,7 @@ const courseData = [
         {a: "لَحْم",r: "Lahm",u: "گوشت",u_ro: "Gosht",u_hi: "गोश्त",u_en: "Meat",m: "اللَّحْمَ",t: "گوشت",t_ro: "Gosht",t_hi: "गोश्त",t_en: "Meat"},
         {a: "خِنْزِير",r: "Khinzeer",u: "سور",u_ro: "Suar",u_hi: "सूअर",u_en: "Pig",m: "الْخِنْزِيرَ",t: "سور",t_ro: "Soor",t_hi: "सूअर",t_en: "Pig"},
         {a: "إِثْم",r: "Ithm",u: "گناہ",u_ro: "Gunah",u_hi: "गुनाह",u_en: "Sin",m: "وَالْإِثْمَ وَالْبَغْيَ",t: "گناہ",t_ro: "Gunah",t_hi: "गुनाह",t_en: "Sin"},
-        {a: "غَفُورٌ",r: "Ghafoorun",u: "بہت بخشنے والا",u_ro: "Bahut bakhshne wala",u_hi: "बहुत बख़्शने वाला",u_en: "Most Forgiving",m: "غَفُورٌ رَّحِيمٌ",t: "رحمت",t_ro: "Rahmat",t_hi: "रहमत",t_en: "Mercy"},
+        {a: "قَرِيب",r: "Qareeb",u: "نزدیک",u_ro: "Nazdeek",u_hi: "नज़दीक",u_en: "Near",m: "قَرِيبٌ مُّجِيبٌ",t: "نزدیک، دعا قبول کرنے والا",t_ro: "Nazdeek, dua qubool karne wala",t_hi: "नज़दीक, दुआ क़बूल करने वाला",t_en: "Near, Responsive"},
         {a: "وَصِيَّة",r: "Wasiyyah",u: "وصیت",u_ro: "Wasiyyat",u_hi: "वसीयत",u_en: "Will, bequest",m: "الْوَصِيَّةُ",t: "وصیت",t_ro: "Wasiyyat",t_hi: "वसीयत",t_en: "Bequest"},
         {a: "بَدَّلَ",r: "Baddala",u: "بدل دیا",u_ro: "Badal diya",u_hi: "बदल दिया",u_en: "He changed",m: "بَدَّلَ",t: "بدلنا",t_ro: "Badalna",t_hi: "बदलना",t_en: "Changed"}
     ] },
@@ -176,7 +176,7 @@ const courseData = [
         {a: "بَيْع",r: "Bay'",u: "خرید و فروخت",u_ro: "Khareed-o-farokht",u_hi: "ख़रीद-ओ-फ़रोख़्त",u_en: "Sale",m: "وَأَحَلَّ اللَّهُ الْبَيْعَ",t: "بیع",t_ro: "Bay",t_hi: "बै",t_en: "Sale"},
         {a: "حَرَّمَ",r: "Harrama",u: "حرام کیا",u_ro: "Haraam kiya",u_hi: "हराम किया",u_en: "He forbade",m: "حَرَّمَ",t: "حرام",t_ro: "Haraam",t_hi: "हराम",t_en: "Made forbidden"},
         {a: "وَاعْفُ",r: "Wa'fu",u: "اور معاف کر",u_ro: "Aur maaf kar",u_hi: "और माफ़ कर",u_en: "And pardon",m: "وَاعْفُ عَنَّا",t: "اور ہمیں معاف کر دے",t_ro: "Aur hamein maaf kar de",t_hi: "और हमें माफ़ कर दे",t_en: "And pardon us"},
-        {a: "وَاغْفِرْ",r: "Waghfir",u: "اور بخش دے",u_ro: "Aur bakhsh de",u_hi: "और बख़्श दे",u_en: "And forgive",m: "وَاغْفِرْ لَنَا",t: "اور ہمیں بخش دے",t_ro: "Aur hamein bakhsh de",t_hi: "और हमें बख़्श दे",t_en: "And forgive us"},
+        {a: "جَمِيل",r: "Jameel",u: "خوبصورت",u_ro: "Khoobsurat",u_hi: "ख़ूबसूरत",u_en: "Beautiful",m: "صَبْرٌ جَمِيلٌ",t: "خوبصورت صبر",t_ro: "Khoobsurat sabr",t_hi: "ख़ूबसूरत सब्र",t_en: "Beautiful patience"},
         {a: "قَيُّوم",r: "Qayyoom",u: "قائم رکھنے والا",u_ro: "Qaaim rakhne wala",u_hi: "क़ायम रखने वाला",u_en: "Self-Subsisting",m: "الْقَيُّومُ",t: "سنبھالنے والا",t_ro: "Sambhaalne wala",t_hi: "संभालने वाला",t_en: "Sustains all"},
         {a: "نَزَّلَ",r: "Nazzala",u: "اتارا، نازل کیا",u_ro: "Utaara, naazil kiya",u_hi: "उतारा, नाज़िल किया",u_en: "He sent down",m: "نَزَّلَ عَلَيْكَ الْكِتَابَ",t: "نازل کرنا",t_ro: "Naazil karna",t_hi: "नाज़िल करना",t_en: "To send down"}
     ] },
@@ -241,8 +241,8 @@ const courseData = [
         {a: "أَن",r: "An",u: "کہ",u_ro: "Ke",u_hi: "कि",u_en: "That",m: "أَن",t: "کہ",t_ro: "Ke",t_hi: "कि",t_en: "That"}
     ] },
     { day: 20, words: [
-        {a: "وَأَطِيعُوا",r: "Wa atee'oo",u: "اور اطاعت کرو",u_ro: "Aur itaat karo",u_hi: "और इताअत करो",u_en: "And obey",m: "وَأَطِيعُوا الرَّسُولَ",t: "اطاعت",t_ro: "Itaat",t_hi: "इताअत",t_en: "Obedience"},
-        {a: "الرَّسُولَ",r: "Ar-Rasool",u: "رسول، پیغمبر",u_ro: "Rasool, Paigambar",u_hi: "रसूल, पैग़म्बर",u_en: "The Messenger",m: "وَأَطِيعُوا الرَّسُولَ",t: "اور رسول کی اطاعت کرو",t_ro: "Aur Rasool ki itaat karo",t_hi: "और रसूल की इताअत करो",t_en: "And obey the Messenger"},
+        {a: "أُمَّة",r: "Ummah",u: "امت، گروہ",u_ro: "Ummat, giroh",u_hi: "उम्मत, गिरोह",u_en: "Nation, community",m: "أُمَّةً وَسَطًا",t: "درمیانی امت",t_ro: "Darmiyaani ummat",t_hi: "दरमियानी उम्मत",t_en: "A middle nation"},
+        {a: "حِكْمَة",r: "Hikmah",u: "حکمت، دانائی",u_ro: "Hikmat, daanaai",u_hi: "हिकमत, दानाई",u_en: "Wisdom",m: "الْحِكْمَةَ",t: "حکمت",t_ro: "Hikmat",t_hi: "हिकमत",t_en: "Wisdom"},
         {a: "رَفِيق",r: "Rafeeq",u: "ساتھی",u_ro: "Saathi",u_hi: "साथी",u_en: "Companion",m: "حَسُنَ أُولَٰئِكَ رَفِيقًا",t: "ساتھی",t_ro: "Saathi",t_hi: "साथी",t_en: "Companion"},
         {a: "أَصَابَ",r: "Asaaba",u: "پہنچا، مارا",u_ro: "Pahuncha, maara",u_hi: "पहुँचा, मारा",u_en: "It struck",m: "مَا أَصَابَكَ مِنْ حَسَنَةٍ",t: "پہنچنا",t_ro: "Pahunchna",t_hi: "पहुँचना",t_en: "Struck"},
         {a: "حَسَنَة",r: "Hasanah",u: "نیکی",u_ro: "Neki",u_hi: "नेकी",u_en: "Good deed",m: "مَنْ جَاءَ بِالْحَسَنَةِ فَلَهُ عَشْرُ أَمْثَالِهَا",t: "نیکی",t_ro: "Neki",t_hi: "नेकी",t_en: "Good deed"},
@@ -258,7 +258,7 @@ const courseData = [
         {a: "مُنَافِق",r: "Munaafiq",u: "منافق",u_ro: "Munaafiq",u_hi: "मुनाफ़िक़",u_en: "Hypocrite",m: "الْمُنَافِقُ",t: "منافق",t_ro: "Munaafiq",t_hi: "मुनाफ़िक़",t_en: "Hypocrite"},
         {a: "لَكِنْ",r: "Laakin",u: "لیکن",u_ro: "Lekin",u_hi: "लेकिन",u_en: "But",m: "لَكِنْ",t: "لیکن",t_ro: "Lekin",t_hi: "लेकिन",t_en: "But"},
         {a: "تَعَاوَنَ",r: "Ta'aawana",u: "تعاون کیا",u_ro: "Ta'aawun kiya",u_hi: "तआवुन किया",u_en: "They cooperated",m: "وَتَعَاوَنُوا عَلَى الْبِرِّ",t: "تعاون",t_ro: "Ta'aawun",t_hi: "तआवुन",t_en: "Cooperation"},
-        {a: "وَاذْكُرُوا",r: "Wazkuroo",u: "اور یاد کرو",u_ro: "Aur yaad karo",u_hi: "और याद करो",u_en: "And remember",m: "وَاذْكُرُوا نِعْمَةَ اللَّهِ",t: "اللہ کی نعمت یاد کرو",t_ro: "Allah ki nemat yaad karo",t_hi: "अल्लाह की नेमत याद करो",t_en: "Remember Allah's favour"},
+        {a: "فِتْنَة",r: "Fitnah",u: "آزمائش، فتنہ",u_ro: "Aazmaaish, fitna",u_hi: "आज़माइश, फ़ितना",u_en: "Trial, turmoil",m: "الْفِتْنَةُ أَشَدُّ",t: "فتنہ زیادہ سخت ہے",t_ro: "Fitna zyaada sakht hai",t_hi: "फ़ितना ज़्यादा सख़्त है",t_en: "Turmoil is worse"},
         {a: "غُرَاب",r: "Ghuraab",u: "کوا",u_ro: "Kauwa",u_hi: "कौआ",u_en: "Crow",m: "الْغُرَابَ",t: "کوا",t_ro: "Kauwa",t_hi: "कौआ",t_en: "Crow"},
         {a: "قَتَلَ",r: "Qatala",u: "قتل کیا",u_ro: "Qatl kiya",u_hi: "क़त्ल किया",u_en: "He killed",m: "قَتَلَ",t: "قتل",t_ro: "Qatl",t_hi: "क़त्ल",t_en: "Killed"},
         {a: "سَرَقَ",r: "Saraqa",u: "چوری کی",u_ro: "Chori ki",u_hi: "चोरी की",u_en: "He stole",m: "وَالسَّارِقُ وَالسَّارِقَةُ",t: "چوری",t_ro: "Chori",t_hi: "चोरी",t_en: "Theft"},
@@ -534,7 +534,7 @@ const courseData = [
         {a: "أَذَّنَ",r: "Adhdhana",u: "اعلان کیا، اذان دی",u_ro: "Elaan kiya, azaan di",u_hi: "एलान किया, अज़ान दी",u_en: "He announced",m: "فَأَذَّنَ مُؤَذِّنٌ",t: "اعلان",t_ro: "Elaan",t_hi: "एलान",t_en: "Announcement"},
         {a: "حَجّ",r: "Hajj",u: "حج",u_ro: "Hajj",u_hi: "हज",u_en: "Hajj, pilgrimage",m: "الْحَجُّ",t: "حج",t_ro: "Hajj",t_hi: "हज",t_en: "Hajj"},
         {a: "فَجّ",r: "Fajj",u: "کھلا چوڑا راستہ",u_ro: "Khula chaura raasta",u_hi: "खुला चौड़ा रास्ता",u_en: "Wide mountain pass",m: "مِن كُلِّ فَجٍّ عَمِيقٍ",t: "راستہ",t_ro: "Raasta",t_hi: "रास्ता",t_en: "Pass"},
-        {a: "الْعَلِيُّ",r: "Al-'Aliyyu",u: "بلند",u_ro: "Buland",u_hi: "बुलंद",u_en: "The Most High",m: "هُوَ الْعَلِيُّ الْكَبِيرُ",t: "وہی بلند، بڑا ہے",t_ro: "Wohi buland, bada hai",t_hi: "वही बुलंद, बड़ा है",t_en: "He is the Most High, the Most Great"},
+        {a: "قَدَر",r: "Qadar",u: "تقدیر، اندازہ",u_ro: "Taqdeer, andaaza",u_hi: "तक़दीर, अंदाज़ा",u_en: "Decree, measure",m: "بِقَدَرٍ",t: "اندازے کے ساتھ",t_ro: "Andaaze ke saath",t_hi: "अंदाज़े के साथ",t_en: "By measure"},
         {a: "الرَّءُوف",r: "Ar-Ra'oof",u: "نہایت شفقت والا",u_ro: "Nihayat shafqat wala",u_hi: "निहायत शफ़क़त वाला",u_en: "Most Compassionate",m: "إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَحِيمٌ",t: "شفقت کرنے والا",t_ro: "Shafqat karne wala",t_hi: "शफ़क़त करने वाला",t_en: "Full of tenderness"},
         {a: "ذُبَاب",r: "Dhubaab",u: "مکھی",u_ro: "Makkhi",u_hi: "मक्खी",u_en: "Fly",m: "الذُّبَابَ",t: "مکھی",t_ro: "Makkhi",t_hi: "मक्खी",t_en: "Fly"},
         {a: "قَوِيّ",r: "Qawiyy",u: "طاقتور",u_ro: "Taaqatwar",u_hi: "ताक़तवर",u_en: "Strong",m: "قَوِيٌّ",t: "طاقت والا",t_ro: "Taaqat wala",t_hi: "ताक़त वाला",t_en: "Powerful"},
@@ -641,7 +641,7 @@ const courseData = [
         {a: "عَمِلَ",r: "Amila",u: "کام کیا",u_ro: "Kaam kiya",u_hi: "काम किया",u_en: "He did, worked",m: "عَمِلَ",t: "عمل کرنا",t_ro: "Amal karna",t_hi: "अमल करना",t_en: "Did deeds"},
         {a: "لُقْمَان",r: "Luqmaan",u: "لقمان",u_ro: "Luqmaan",u_hi: "लुक़मान",u_en: "Luqman",m: "لُقْمَانُ",t: "حکیم",t_ro: "Hakeem",t_hi: "हकीम",t_en: "Wise man"},
         {a: "ظُلْم",r: "Zulm",u: "ظلم، بے انصافی",u_ro: "Zulm, be-insaafi",u_hi: "ज़ुल्म, बेइंसाफ़ी",u_en: "Wrongdoing, oppression",m: "إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ",t: "ظلم",t_ro: "Zulm",t_hi: "ज़ुल्म",t_en: "Injustice"},
-        {a: "سَمِيعٌ",r: "Samee'un",u: "خوب سننے والا",u_ro: "Khoob sunne wala",u_hi: "ख़ूब सुनने वाला",u_en: "All-Hearing",m: "سَمِيعٌ بَصِيرٌ",t: "سننا دیکھنا",t_ro: "Sunna dekhna",t_hi: "सुनना देखना",t_en: "Hearing and seeing"},
+        {a: "عَزْم",r: "'Azm",u: "پکا ارادہ، ہمت",u_ro: "Pakka iraada, himmat",u_hi: "पक्का इरादा, हिम्मत",u_en: "Resolve, determination",m: "أُولِي الْعَزْمِ",t: "پکے ارادے والے",t_ro: "Pakke iraade wale",t_hi: "पक्के इरादे वाले",t_en: "Those of firm resolve"},
         {a: "عَالِم",r: "Aalim",u: "عالم",u_ro: "Aalim",u_hi: "आलिम",u_en: "Knowledgeable, scholar",m: "الْعَالِمُ",t: "جاننے والا",t_ro: "Jaanne wala",t_hi: "जानने वाला",t_en: "Knower"},
         {a: "مُؤْمِن",r: "Mu'min",u: "ایمان والا",u_ro: "Imaan wala",u_hi: "ईमान वाला",u_en: "Believer",m: "الْمُؤْمِنُ",t: "مومن",t_ro: "Momin",t_hi: "मोमिन",t_en: "Believer"},
         {a: "فَاسِق",r: "Faasiq",u: "نافرمان",u_ro: "Nafarmaan",u_hi: "नाफ़रमान",u_en: "Disobedient",m: "الْفَاسِقُ",t: "نافرمان",t_ro: "Nafarmaan",t_hi: "नाफ़रमान",t_en: "Disobedient"},
@@ -717,7 +717,7 @@ const courseData = [
         {a: "أَسْرَفَ",r: "Asrafa",u: "حد سے بڑھا",u_ro: "Had se badha",u_hi: "हद से बढ़ा",u_en: "He exceeded limits",m: "الَّذِينَ أَسْرَفُوا",t: "حد سے بڑھنا",t_ro: "Had se badhna",t_hi: "हद से बढ़ना",t_en: "To overstep"},
         {a: "نَجَاة",r: "Najaah",u: "نجات",u_ro: "Najaat",u_hi: "नजात",u_en: "Salvation, deliverance",m: "النَّجَاةُ",t: "نجات",t_ro: "Najaat",t_hi: "नजात",t_en: "Deliverance"},
         {a: "حَكَمَ",r: "Hakama",u: "فیصلہ کیا",u_ro: "Faisla kiya",u_hi: "फ़ैसला किया",u_en: "He judged",m: "حَكَمَ",t: "فیصلہ",t_ro: "Faisla",t_hi: "फ़ैसला",t_en: "Judged"},
-        {a: "حَيّ",r: "Hayy",u: "ہمیشہ زندہ",u_ro: "Hamesha zinda",u_hi: "हमेशा ज़िंदा",u_en: "Ever-Living",m: "الْحَيُّ",t: "زندہ",t_ro: "Zinda",t_hi: "ज़िंदा",t_en: "Alive"},
+        {a: "أَثَر",r: "Athar",u: "نشان، اثر",u_ro: "Nishaan, asar",u_hi: "निशान, असर",u_en: "Trace, mark",m: "آثَارِ رَحْمَتِ اللَّهِ",t: "اللہ کی رحمت کے نشان",t_ro: "Allah ki rahmat ke nishaan",t_hi: "अल्लाह की रहमत के निशान",t_en: "Traces of Allah's mercy"},
         {a: "نُطْفَة",r: "Nutfa",u: "نطفہ، قطرہ",u_ro: "Nutfa, qatra",u_hi: "नुत्फ़ा, क़तरा",u_en: "Drop (semen)",m: "مِن نُّطْفَةٍ أَمْشَاجٍ",t: "نطفہ",t_ro: "Nutfa",t_hi: "नुत्फ़ा",t_en: "Drop"}
     ] },
     { day: 60, words: [
@@ -970,7 +970,7 @@ const courseData = [
         {a: "لَوْح",r: "Lawh",u: "تختی، لوح",u_ro: "Takhti, lauh",u_hi: "तख़्ती, लौह",u_en: "Tablet",m: "فِي لَوْحٍ مَّحْفُوظٍ",t: "تختی",t_ro: "Takhti",t_hi: "तख़्ती",t_en: "Tablet"},
         {a: "مَحْفُوظ",r: "Mahfooz",u: "محفوظ",u_ro: "Mehfooz",u_hi: "महफ़ूज़",u_en: "Preserved",m: "فِي لَوْحٍ مَّحْفُوظٍ",t: "محفوظ",t_ro: "Mehfooz",t_hi: "महफ़ूज़",t_en: "Guarded"},
         {a: "لَمَّا",r: "Lammaa",u: "جب",u_ro: "Jab",u_hi: "जब",u_en: "When, not yet",m: "لَمَّا",t: "ابھی نہیں",t_ro: "Abhi nahin",t_hi: "अभी नहीं",t_en: "Not yet"},
-        {a: "حَافِظ",r: "Haafiz",u: "حفاظت کرنے والا",u_ro: "Hifaazat karne wala",u_hi: "हिफ़ाज़त करने वाला",u_en: "Guardian",m: "إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ",t: "نگہبان",t_ro: "Nigahbaan",t_hi: "निगहबान",t_en: "Guardian"}
+        {a: "مِيرَاث",r: "Meeraath",u: "وراثت",u_ro: "Wiraasat",u_hi: "विरासत",u_en: "Inheritance",m: "مِيرَاثُ السَّمَاوَاتِ وَالْأَرْضِ",t: "آسمانوں اور زمین کی وراثت",t_ro: "Aasmanon aur zameen ki wiraasat",t_hi: "आसमानों और ज़मीन की विरासत",t_en: "Inheritance of the heavens and earth"}
     ] },
     { day: 81, words: [
         {a: "سَبِّحِ",r: "Sabbihi",u: "پاکی بیان کر",u_ro: "Paaki bayan kar",u_hi: "पाकी बयान कर",u_en: "Glorify",m: "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى",t: "اپنے سب سے بلند رب کے نام کی تسبیح کرو",t_ro: "Apne sab se buland Rabb ke naam ki tasbeeh karo",t_hi: "अपने सबसे बुलंद रब के नाम की तस्बीह करो",t_en: "Glorify the name of your Lord, the Most High"},
@@ -1089,7 +1089,7 @@ const courseData = [
         {a: "مَنْ",r: "Man",u: "کون",u_ro: "Kaun",u_hi: "कौन",u_en: "Who",m: "مَنْ",t: "کون",t_ro: "Kaun",t_hi: "कौन",t_en: "Who"},
         {a: "شَرّ",r: "Sharr",u: "برائی",u_ro: "Buraai",u_hi: "बुराई",u_en: "Evil",m: "مِنْ شَرِّ مَا خَلَقَ",t: "برائی",t_ro: "Buraai",t_hi: "बुराई",t_en: "Evil"},
         {a: "حَسَد",r: "Hasad",u: "حسد، جلن",u_ro: "Hasad, jalan",u_hi: "हसद, जलन",u_en: "Envy",m: "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",t: "حسد",t_ro: "Hasad",t_hi: "हसद",t_en: "Envy"},
-        {a: "نَاس",r: "Naas",u: "لوگ",u_ro: "Log",u_hi: "लोग",u_en: "People",m: "النَّاسَ",t: "لوگ",t_ro: "Log",t_hi: "लोग",t_en: "People"},
+        {a: "عَصْر",r: "'Asr",u: "زمانہ، وقت",u_ro: "Zamaana, waqt",u_hi: "ज़माना, वक़्त",u_en: "Time, age",m: "وَالْعَصْرِ",t: "زمانے کی قسم",t_ro: "Zamaane ki qasam",t_hi: "ज़माने की क़सम",t_en: "By time"},
         {a: "مَلِك",r: "Malik",u: "بادشاہ",u_ro: "Baadshaah",u_hi: "बादशाह",u_en: "King",m: "مَلِكِ النَّاسِ",t: "حکمران",t_ro: "Hukmraan",t_hi: "हुक्मरान",t_en: "Ruler"}
     ] }
 ];

@@ -1839,3 +1839,34 @@ Object.assign(window.FQ_COURSE_LANG, {
 });
 
 if (window.FQCourseLangApply) window.FQCourseLangApply();
+
+
+
+/* ═══════════════════════════════════════════════════════════
+   v156 — DUPLICATE LAFZ HATA KAR NAYE LAFZ (14)
+   ═══════════════════════════════════════════════════════════
+   Course mein kuch lafz do baar aa rahe thay (يوم/يومِ، صراط/الصراط،
+   الله/اللهَ، سميع/سميعٌ، الحيّ/حيّ، الناس/ناس، حمْد/الحمْدُ، الرسول/رسول،
+   غفور/غفورٌ، العليّ/العليُّ، واغفر/اغفر، وأطيعوا/أطيعوا، واذكروا/اذكروا،
+   حافظ/الحفيظ). Ab har lafz ek hi baar hai, aur khali jagah par woh lafz
+   aa gaye hain jo poore course mein kahin nahi thay:
+   نعمة، خير، كثير، قليل، قريب، جميل، حكمة، أمة، فتنة، قدر، عزم، أثر، ميراث، عصر.
+   ═══════════════════════════════════════════════════════════ */
+Object.assign(window.FQ_COURSE_LANG, {
+  "نِعْمَة": { mr: ["कृपा, नेमत", "कृपा"], ar: ["النعمة: الإحسان والفضل", "الفضل"], fr: ["Bienfait, faveur", "Faveur"], es: ["Favor, bendición", "Favor"] },
+  "خَيْر": { mr: ["भलेपणा, बरे", "भले"], ar: ["الخير: ما يرغب فيه كل أحد", "الصلاح"], fr: ["Bien, meilleur", "Bien"], es: ["Bien, mejor", "Bien"] },
+  "كَثِير": { mr: ["खूप, भरपूर", "जास्त"], ar: ["الكثير: خلاف القليل", "الزيادة"], fr: ["Beaucoup, nombreux", "Nombreux"], es: ["Mucho, numeroso", "Numeroso"] },
+  "قَلِيل": { mr: ["थोडे, कमी", "कमी"], ar: ["القليل: خلاف الكثير", "النقص"], fr: ["Peu, petit nombre", "Peu"], es: ["Poco, escaso", "Poco"] },
+  "قَرِيب": { mr: ["जवळचा", "जवळ"], ar: ["القريب: ضده البعيد", "القرب"], fr: ["Proche", "Proximité"], es: ["Cercano", "Cercanía"] },
+  "جَمِيل": { mr: ["सुंदर", "सौंदर्य"], ar: ["الجميل: الحسن", "الحسن"], fr: ["Beau, joli", "Beauté"], es: ["Hermoso", "Belleza"] },
+  "حِكْمَة": { mr: ["शहाणपण, हिकमत", "शहाणपण"], ar: ["الحكمة: وضع الأمور في مواضعها", "الإتقان"], fr: ["Sagesse", "Sagesse"], es: ["Sabiduría", "Sabiduría"] },
+  "أُمَّة": { mr: ["उम्मत, समूह", "समूह"], ar: ["الأمة: الجماعة", "الجماعة"], fr: ["Communauté, nation", "Communauté"], es: ["Comunidad, nación", "Comunidad"] },
+  "فِتْنَة": { mr: ["कसोटी, गोंधळ", "कसोटी"], ar: ["الفتنة: الابتلاء والاضطراب", "البلاء"], fr: ["Épreuve, discorde", "Épreuve"], es: ["Prueba, discordia", "Prueba"] },
+  "قَدَر": { mr: ["नियती, माप", "नियती"], ar: ["القدر: ما قدّره الله، والمقدار", "التقدير"], fr: ["Décret, mesure", "Décret"], es: ["Decreto, medida", "Decreto"] },
+  "عَزْم": { mr: ["पक्का निश्चय", "निश्चय"], ar: ["العزم: تصميم القلب على الفعل", "التصميم"], fr: ["Résolution ferme", "Résolution"], es: ["Determinación firme", "Determinación"] },
+  "أَثَر": { mr: ["खूण, चिन्ह", "खूण"], ar: ["الأثر: العلامة الباقية", "العلامة"], fr: ["Trace, marque", "Trace"], es: ["Huella, marca", "Huella"] },
+  "مِيرَاث": { mr: ["वारसा", "वारसा"], ar: ["الميراث: ما يتركه الميت لورثته", "الإرث"], fr: ["Héritage", "Héritage"], es: ["Herencia", "Herencia"] },
+  "عَصْر": { mr: ["काळ, युग", "काळ"], ar: ["العصر: الزمان", "الدهر"], fr: ["Temps, époque", "Époque"], es: ["Tiempo, era", "Época"] }
+});
+
+if (window.FQCourseLangApply) window.FQCourseLangApply();
