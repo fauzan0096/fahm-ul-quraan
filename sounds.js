@@ -552,7 +552,7 @@
     function speak(text, opt) {
         opt = opt || {};
         if (!text) return;
-        var useQari = opt.lang === 'ar' && !!opt.verse && !!window.QSQari && !!window.Audio;   // Qari sirf ayat (verse) ke liye; baaki sab phone ki awaaz
+        var useQari = opt.lang === 'ar' && !!window.QSQari && !!window.Audio && (!!opt.verse || !!opt.ctx);   // maloom ayat ya sabaq ka lafz: Qari; match na mile to phone ki awaaz
         if (!synth && !useQari) return;
         var btn = opt.btn || null;
         // Wohi button dobara dabaya = roko

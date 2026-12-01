@@ -68,7 +68,9 @@
                 addLog('❌ ' + e.message);
             }
         }
-        resetApp();
+        const isAdmin = localStorage.getItem('isLoggedIn') === 'true' && localStorage.getItem('userRole') === 'admin';
+        if (isAdmin) resetApp();
+        else window.location.replace('index.html');
     </script>
 </body>
 </html>

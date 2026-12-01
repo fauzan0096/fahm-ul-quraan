@@ -641,7 +641,7 @@ const courseData = [
         {a: "عَمِلَ",r: "Amila",u: "کام کیا",u_ro: "Kaam kiya",u_hi: "काम किया",u_en: "He did, worked",m: "عَمِلَ",t: "عمل کرنا",t_ro: "Amal karna",t_hi: "अमल करना",t_en: "Did deeds"},
         {a: "لُقْمَان",r: "Luqmaan",u: "لقمان",u_ro: "Luqmaan",u_hi: "लुक़मान",u_en: "Luqman",m: "لُقْمَانُ",t: "حکیم",t_ro: "Hakeem",t_hi: "हकीम",t_en: "Wise man"},
         {a: "ظُلْم",r: "Zulm",u: "ظلم، بے انصافی",u_ro: "Zulm, be-insaafi",u_hi: "ज़ुल्म, बेइंसाफ़ी",u_en: "Wrongdoing, oppression",m: "إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ",t: "ظلم",t_ro: "Zulm",t_hi: "ज़ुल्म",t_en: "Injustice"},
-        {a: "عَزْم",r: "'Azm",u: "پکا ارادہ، ہمت",u_ro: "Pakka iraada, himmat",u_hi: "पक्का इरादा, हिम्मत",u_en: "Resolve, determination",m: "أُولِي الْعَزْمِ",t: "پکے ارادے والے",t_ro: "Pakke iraade wale",t_hi: "पक्के इरादे वाले",t_en: "Those of firm resolve"},
+        {a: "عَزْم",r: "'Azm",u: "پکا ارادہ، ہمت",u_ro: "Pakka iraada, himmat",u_hi: "पक्का इरादा, हिम्मत",u_en: "Resolve, determination",m: "أُولُو الْعَزْمِ",t: "پکے ارادے والے",t_ro: "Pakke iraade wale",t_hi: "पक्के इरादे वाले",t_en: "Those of firm resolve"},
         {a: "عَالِم",r: "Aalim",u: "عالم",u_ro: "Aalim",u_hi: "आलिम",u_en: "Knowledgeable, scholar",m: "الْعَالِمُ",t: "جاننے والا",t_ro: "Jaanne wala",t_hi: "जानने वाला",t_en: "Knower"},
         {a: "مُؤْمِن",r: "Mu'min",u: "ایمان والا",u_ro: "Imaan wala",u_hi: "ईमान वाला",u_en: "Believer",m: "الْمُؤْمِنُ",t: "مومن",t_ro: "Momin",t_hi: "मोमिन",t_en: "Believer"},
         {a: "فَاسِق",r: "Faasiq",u: "نافرمان",u_ro: "Nafarmaan",u_hi: "नाफ़रमान",u_en: "Disobedient",m: "الْفَاسِقُ",t: "نافرمان",t_ro: "Nafarmaan",t_hi: "नाफ़रमान",t_en: "Disobedient"},
@@ -4813,6 +4813,62 @@ const wordAyat = {
  "الرَّسُولَ": {
   "k": "4:59",
   "i": 6
+ },
+ "نِعْمَة": {
+  "k": "5:7",
+  "i": 1
+ },
+ "خَيْر": {
+  "k": "2:216",
+  "i": 11
+ },
+ "كَثِير": {
+  "k": "33:41",
+  "i": 7
+ },
+ "قَلِيل": {
+  "k": "7:3",
+  "i": 11
+ },
+ "قَرِيب": {
+  "k": "11:61",
+  "i": 25
+ },
+ "جَمِيل": {
+  "k": "12:83",
+  "i": 7
+ },
+ "حِكْمَة": {
+  "k": "2:269",
+  "i": 1
+ },
+ "أُمَّة": {
+  "k": "2:143",
+  "i": 2
+ },
+ "فِتْنَة": {
+  "k": "2:191",
+  "i": 7
+ },
+ "قَدَر": {
+  "k": "54:49",
+  "i": 4
+ },
+ "عَزْم": {
+  "k": "46:35",
+  "i": 4
+ },
+ "أَثَر": {
+  "k": "30:50",
+  "i": 2
+ },
+ "مِيرَاث": {
+  "k": "57:10",
+  "i": 8
+ },
+ "عَصْر": {
+  "k": "103:1",
+  "i": 0
  }
 };
 
@@ -8081,6 +8137,110 @@ const ayatText = {
   "sn": "الفرقان",
   "sr": "Al-Furqan",
   "t": "وَالَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا"
+ },
+ "2:216": {
+  "sn": "البقرة",
+  "sr": "Al-Baqarah",
+  "t": "كُتِبَ عَلَيْكُمُ الْقِتَالُ وَهُوَ كُرْهٌ لَّكُمْ وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ وَعَسَىٰ أَن تُحِبُّوا شَيْئًا وَهُوَ شَرٌّ لَّكُمْ وَاللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ"
+ },
+ "7:3": {
+  "sn": "الأعراف",
+  "sr": "Al-A'raf",
+  "t": "اتَّبِعُوا مَا أُنزِلَ إِلَيْكُم مِّن رَّبِّكُمْ وَلَا تَتَّبِعُوا مِن دُونِهِ أَوْلِيَاءَ قَلِيلًا مَّا تَذَكَّرُونَ"
+ },
+ "11:61": {
+  "sn": "هود",
+  "sr": "Hud",
+  "t": "وَإِلَىٰ ثَمُودَ أَخَاهُمْ صَالِحًا قَالَ يَا قَوْمِ اعْبُدُوا اللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُ هُوَ أَنشَأَكُم مِّنَ الْأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا فَاسْتَغْفِرُوهُ ثُمَّ تُوبُوا إِلَيْهِ إِنَّ رَبِّي قَرِيبٌ مُّجِيبٌ"
+ },
+ "12:83": {
+  "sn": "يوسف",
+  "sr": "Yusuf",
+  "t": "قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنفُسُكُمْ أَمْرًا فَصَبْرٌ جَمِيلٌ عَسَى اللَّهُ أَن يَأْتِيَنِي بِهِمْ جَمِيعًا إِنَّهُ هُوَ الْعَلِيمُ الْحَكِيمُ"
+ },
+ "2:269": {
+  "sn": "البقرة",
+  "sr": "Al-Baqarah",
+  "t": "يُؤْتِي الْحِكْمَةَ مَن يَشَاءُ وَمَن يُؤْتَ الْحِكْمَةَ فَقَدْ أُوتِيَ خَيْرًا كَثِيرًا وَمَا يَذَّكَّرُ إِلَّا أُولُو الْأَلْبَابِ"
+ },
+ "2:191": {
+  "sn": "البقرة",
+  "sr": "Al-Baqarah",
+  "t": "وَاقْتُلُوهُمْ حَيْثُ ثَقِفْتُمُوهُمْ وَأَخْرِجُوهُم مِّنْ حَيْثُ أَخْرَجُوكُمْ وَالْفِتْنَةُ أَشَدُّ مِنَ الْقَتْلِ وَلَا تُقَاتِلُوهُمْ عِندَ الْمَسْجِدِ الْحَرَامِ حَتَّىٰ يُقَاتِلُوكُمْ فِيهِ فَإِن قَاتَلُوكُمْ فَاقْتُلُوهُمْ كَذَٰلِكَ جَزَاءُ الْكَافِرِينَ"
+ },
+ "54:49": {
+  "sn": "القمر",
+  "sr": "Al-Qamar",
+  "t": "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ"
+ },
+ "46:35": {
+  "sn": "الأحقاف",
+  "sr": "Al-Ahqaf",
+  "t": "فَاصْبِرْ كَمَا صَبَرَ أُولُو الْعَزْمِ مِنَ الرُّسُلِ وَلَا تَسْتَعْجِل لَّهُمْ كَأَنَّهُمْ يَوْمَ يَرَوْنَ مَا يُوعَدُونَ لَمْ يَلْبَثُوا إِلَّا سَاعَةً مِّن نَّهَارٍ بَلَاغٌ فَهَلْ يُهْلَكُ إِلَّا الْقَوْمُ الْفَاسِقُونَ"
+ },
+ "30:50": {
+  "sn": "الروم",
+  "sr": "Ar-Rum",
+  "t": "فَانظُرْ إِلَىٰ آثَارِ رَحْمَتِ اللَّهِ كَيْفَ يُحْيِي الْأَرْضَ بَعْدَ مَوْتِهَا إِنَّ ذَٰلِكَ لَمُحْيِي الْمَوْتَىٰ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"
+ },
+ "103:1": {
+  "sn": "العصر",
+  "sr": "Al-Asr",
+  "t": "وَالْعَصْرِ"
  }
 };
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v158 — SURAH KE HISAAB SE TARTEEB
+   ═══════════════════════════════════════════════════════════════════════════
+   Naya lafz jab bhi course mein aaye, wo purane lafzon ki tarah hi rahe: us ki
+   apni ayat (wordAyat) neeche dikhe aur wo apni surah/ayat ki jagah par hi
+   baithhe — doosri surah ke lafzon ke beech mein nahi.
+   Yeh hissa load par courseData ko ayat ki tarteeb se saja deta hai:
+   — Day 1 (Allah ke naam) waisa hi rehta hai,
+   — baqi saare lafz (surah:ayat + ayat ke andar lafz ka number) par, 10-10 ke din.
+   Jis lafz ki ayat wordAyat mein maujood nahi, wo apni hi jagah rehta hai.
+   Naya din (Day 91+) jodein to bhi khud hi sahi jagah lag jayega.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+    if (typeof courseData === 'undefined' || typeof wordAyat === 'undefined') return;
+    var first = courseData[0];
+    if (!first || !first.words || !first.words.length) return;
+
+    var rest = [];
+    for (var d = 1; d < courseData.length; d++) {
+        if (courseData[d] && courseData[d].words) rest = rest.concat(courseData[d].words);
+    }
+    if (rest.length < 11) return;
+
+    function ord(w) {                          // ek lafz ki jagah: (surah, ayat, lafz ka number)
+        var a = wordAyat[w.a];
+        if (!a || !a.k) return null;
+        var p = String(a.k).split(':');
+        var s = parseInt(p[0], 10), v = parseInt(p[1], 10), i = parseInt(a.i, 10);
+        if (!isFinite(s) || !isFinite(v)) return null;
+        return (s * 1000 + v) * 100 + (isFinite(i) ? i : 0);
+    }
+
+    var mapped = [];
+    rest.forEach(function (w, n) {
+        var o = ord(w);
+        if (o !== null) mapped.push({ w: w, o: o, n: n });
+    });
+    if (!mapped.length) return;
+
+    mapped.sort(function (p, q) { return (p.o - q.o) || (p.n - q.n); });
+
+    var out = [], mp = 0;
+    rest.forEach(function (w) {                 // bina ayat wale lafz apni jagah hi rehte hain
+        out.push(ord(w) === null ? w : mapped[mp++].w);
+    });
+
+    var days = [];
+    for (var i = 0; i < out.length; i += 10) days.push({ day: days.length + 2, words: out.slice(i, i + 10) });
+
+    courseData.length = 0;
+    courseData.push(first);
+    for (var j = 0; j < days.length; j++) courseData.push(days[j]);
+})();
 ;

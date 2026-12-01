@@ -363,7 +363,7 @@
 
 /* neeche ki bar: bade icons, ek seedh mein, chuna hua tab pill mein */
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:0;
+.bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:0;
   padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:var(--card-bg);border-top:1px solid var(--border);
   border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(10,46,36,.12);left:0;right:0;width:100%;max-width:none}
 .bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;
@@ -481,7 +481,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             <nav class="quick" aria-label="Seekhein aur khelein">
                 <a href="quran.html" class="top-link-btn"><span class="ti" data-tone="emerald"><i class="qi" data-qi="quran"></i></span><span data-lb="quran">Quran</span></a>
                 <a href="#courseGrid" class="top-link-btn" onclick="event.preventDefault();var g=document.getElementById('courseGrid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});"><span class="ti" data-tone="gold"><i class="qi" data-qi="sabaq"></i></span><span data-lb="sabaq">Sabaq</span></a>
-                <a href="games.html" class="top-link-btn"><span class="ti" data-tone="blue"><i class="qi" data-qi="games"></i></span><span data-lb="games">Games</span></a>
+                <a href="games.html" class="top-link-btn" onclick="return openGames(event)"><span class="ti" data-tone="blue"><i class="qi" data-qi="games"></i></span><span data-lb="games">Games</span></a>
                 <a href="tajweed.html" class="top-link-btn"><span class="ti" data-tone="teal"><i class="qi" data-qi="tajweed"></i></span><span data-lb="tajweed">Tajweed</span></a>
                 <a href="dua.html" class="top-link-btn"><span class="ti" data-tone="rose"><i class="qi" data-qi="dua"></i></span><span data-lb="dua">Duaein</span></a>
                 <a href="asma.html" class="top-link-btn"><span class="ti" data-tone="plum"><i class="qi" data-qi="asma"></i></span><span data-lb="asma">99 Naam</span></a>
@@ -523,8 +523,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <nav class="bottom-nav" aria-label="Main menu">
             <a href="quran.html"><span class="bn-ic"><i class="qi" data-qi="quran"></i></span><span class="bn-lb" data-lb="quran">Quran</span></a>
             <button type="button" onclick="scrollToTop()" class="on" aria-current="page"><span class="bn-ic"><i class="qi" data-qi="sabaq"></i></span><span class="bn-lb" data-lb="sabaq">Sabaq</span></button>
-            <a href="games.html"><span class="bn-ic"><i class="qi" data-qi="games"></i></span><span class="bn-lb" data-lb="games">Games</span></a>
-            <a href="tajweed.html"><span class="bn-ic"><i class="qi" data-qi="tajweed"></i></span><span class="bn-lb" data-lb="tajweed">Tajweed</span></a>
+            <a href="games.html" onclick="return openGames(event)"><span class="bn-ic"><i class="qi" data-qi="games"></i></span><span class="bn-lb" data-lb="games">Games</span></a>
             <a href="dua.html"><span class="bn-ic"><i class="qi" data-qi="dua"></i></span><span class="bn-lb" data-lb="dua">Duaein</span></a>
             <button type="button" onclick="openShop()"><span class="bn-ic"><i class="qi" data-qi="shop"></i></span><span class="bn-lb" data-lb="shop">Shop</span></button>
         </nav>
@@ -638,6 +637,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <script src="course-ar-sharh.js"></script>
     <script src="course-lang.js"></script>
     <script src="sunnat.js"></script>
+    <script src="gate.js"></script>
     <script>
         // Admin password — wahi purana password, magar code mein seedha lafz nahi (char-codes mein).
         // Is tarah page ka source dekhne par password seedha nazar nahi aata. (Yaad rakhne ke liye:
@@ -773,7 +773,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             { id: 'st_star',     type: 'sticker', rarity: 'epic',   icon: '🌟', name: 'Roshan Sitara',    cost: 400 },
             { id: 'st_diamond',  type: 'sticker', rarity: 'legend', icon: '💎', name: 'Heera',            cost: 600 },
             { id: 'st_crown',    type: 'sticker', rarity: 'legend', icon: '👑', name: 'Taj',              cost: 800 },
-            { id: 'st_alim',     type: 'sticker', rarity: 'legend', icon: '🎓', name: 'Alim',             cost: 1000 }
+            { id: 'st_alim',     type: 'sticker', rarity: 'legend', icon: '🎓', name: 'Alim',             cost: 1000 },
+            // 🎁 10 din ke checkpoint ka tohfa — khareeda nahi jata; pass hone par sab ko wahi ek sticker milta hai (koi lottery/random chance nahi)
+            { id: 'st_ten_day',  type: 'sticker', rarity: 'legend', icon: '🧭', name: 'Ilm ka Musafir',    cost: 0, gift: true }
         ];
         const MAX_STICKERS = 3;
         const itemById = id => SHOP_ITEMS.find(i => i.id === id);
@@ -815,6 +817,15 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             if (it && !ownedList().includes(it.id)) applyTheme('light');
         }
 
+        // 10 din ka checkpoint pass hone tak Games ka taala (games.html par bhi gate.js yahi rok lagata hai)
+        function openGames(e) {
+            if (!window.QSTenDayGate || QSTenDayGate.canAccess()) return true;
+            if (e && e.preventDefault) e.preventDefault();
+            showToast('🔒 Games ke liye pehle 10 din ka checkpoint pass karein');
+            const c = document.getElementById('tenDayCard');
+            if (c && !c.classList.contains('hidden')) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return false;
+        }
         function openShop() {
             document.getElementById('userDrop').classList.add('hidden');
             document.getElementById('shopModal').classList.remove('hidden');
@@ -851,20 +862,23 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         function renderShop() {
             const xp = parseInt(localStorage.getItem(pk('xp'))) || 0;
             document.getElementById('shopXP').innerText = xp;
+            if (window.QSTenDayGate && QSTenDayGate.renderShopIfLocked()) return;   // 10 din ka checkpoint pass hone tak band
             const owned = ownedList(), eq = equippedStickers();
             const stk = eq.map(itemById).filter(Boolean);
             const head = `<div class="shop-eq">Aapke stickers (${stk.length}/${MAX_STICKERS}): ${stk.length ? stk.map(s => `<span class="stk big ${s.rarity}">${s.icon}</span>`).join('') : '<small>abhi koi nahi</small>'}</div>`;
             const themes = SHOP_ITEMS.filter(i => i.type === 'theme').map(i => shopCard(i, owned, eq, xp)).join('');
-            const stickers = SHOP_ITEMS.filter(i => i.type === 'sticker').map(i => shopCard(i, owned, eq, xp)).join('');
+            const stickers = SHOP_ITEMS.filter(i => i.type === 'sticker' && !i.gift).map(i => shopCard(i, owned, eq, xp)).join('');
+            const gifts = SHOP_ITEMS.filter(i => i.gift && owned.includes(i.id)).map(i => shopCard(i, owned, eq, xp)).join('');
             document.getElementById('shopGrid').innerHTML =
                 head +
+                (gifts ? `<div class="shop-sec">🎁 Aapka muft tohfa <small>(10 din ka checkpoint pass karne par mila)</small></div>${gifts}` : '') +
                 `<div class="shop-sec">🎨 Themes</div>${themes}` +
                 `<div class="shop-sec">🏷️ Stickers <small>(profile ke naam ke saath dikhte hain)</small></div>${stickers}`;
         }
 
         function buyItem(id) {
             const item = itemById(id);
-            if (!item || userRole === 'admin') return;
+            if (!item || userRole === 'admin' || item.gift) return;   // tohfa khareeda nahi jata
             const owned = lsJSON(pk('ownedItems'), []);
             if (owned.includes(id)) return;                 // do baar paise na kate
             const xp = parseInt(localStorage.getItem(pk('xp'))) || 0;
@@ -979,6 +993,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             const grid = document.getElementById('courseGrid'); grid.innerHTML = '';
             document.getElementById('dayTitle').innerText = `Day ${currentDay}`;
             renderJourneyMap();
+            renderRevCard();                                                              // 🔁 dohrai har screen par (Silver/Gold ke parde par bhi)
+            if (window.QSTenDayGate) { try { QSTenDayGate.renderCard(); } catch (e) {} }    // 🔒 10 din ka checkpoint card
 
             // 🏆 Milestone: Day 50 ke baad Silver Exam pass hone tak, aur Day 90 ke baad Final Exam
             if (userRole !== 'admin') {
@@ -1004,10 +1020,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                     card.className = 'card'; card.style.animationDelay = (index * 0.08) + 's'; 
                     card.innerHTML = `
                         <button class="share-ico" data-share="${word.a}" aria-label="Share" title="Share">📤</button>
-                        <div class="arabic" onclick="speakText('${word.a}', 'ar', this, '${word.m}')">${word.a}</div>
+                        <div class="arabic" title="🔊 Qari ki awaz" onclick="speakText('${word.a}', 'ar', this, '${word.m}')">${word.a}</div>
                         <div class="roman">${word.r}</div>
                         <div class="urdu ${lang==='u'?'':'lt'}" onclick="speakText('${pick(word,'u')}', 'ur', this)">${pick(word,'u')}</div>
-                        <div class="mashq-box"><b>Mashq:</b> <span class="mashq-ar" style="cursor:pointer" onclick="QSpeech.speak('${word.m}', { lang: 'ar', btn: this })">${word.m} 🔊</span><div style="margin-top:4px;opacity:.85;${(lang==='u'||lang==='ar')?'':'direction:ltr;'}text-align:${(lang==='u'||lang==='ar')?'right':'left'};">${pick(word,'t')}</div></div>
+                        <div class="mashq-box"><b>Mashq:</b> <span class="mashq-ar" style="cursor:pointer" title="🔊 Qari ki awaz" onclick="QSpeech.speak('${word.m}', { lang: 'ar', btn: this, ctx: '${word.m}' })">${word.m} 🔊</span><div style="margin-top:4px;opacity:.85;${(lang==='u'||lang==='ar')?'':'direction:ltr;'}text-align:${(lang==='u'||lang==='ar')?'right':'left'};">${pick(word,'t')}</div></div>
                         ${ayatBoxHTML(word)}
                     `;
                     grid.appendChild(card);
@@ -1249,6 +1265,41 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 <div class="tc-sub">${blockRange(b)} ke 50 lafz mukammal. In hi mein se ${BLOCK_QS} sawal — pass ke liye ${Math.ceil(BLOCK_QS * BLOCK_PASS)}/${BLOCK_QS}.${best !== null ? ' Pichla behtareen: ' + best + '/' + BLOCK_QS + '.' : ''}</div>
                 <button class="exam-btn" onclick="startBlockExam(${b})">📝 Exam shuru karein</button>`;
         }
+
+        // ==========================================
+        // 🎓 10 DIN KA CHECKPOINT — Games aur Inaam Ghar ka taala (gate.js isi ko bulata hai)
+        // 20 sawal, pass 16/20 (80%). Jitni baar chahein dobara de sakte hain.
+        // Pass hone par wahi ek muft sticker milta hai — koi khareed, lottery ya random chance nahi.
+        // ==========================================
+        const TEN_DAY_DAYS = 10, TEN_DAY_QS = 20;
+        function startTenDayExam() {
+            if (userRole !== 'admin') {
+                if (!hasActiveProfile()) { showToast('🔒 Pehle profile se login karein'); return; }
+                if (!(window.QSTenDayGate && QSTenDayGate.ready())) { showToast('🔒 Pehle 10 din ke sabaq mukammal karein'); return; }
+                if (window.QSTenDayGate && QSTenDayGate.passed()) { showToast('Games aur Inaam Ghar pehle hi khul chuke hain'); return; }
+            }
+            examMode = 'tenDay';
+            window.examPassRatio = null;                       // admin ke pichhle exam ki setting se asar na aaye
+            const need = Math.ceil(TEN_DAY_QS * PASS_RATIO);
+            document.getElementById('examTitle').innerText = '🎓 10 din ka learning checkpoint';
+            document.getElementById('examProgress').innerText = `${TEN_DAY_QS} sawal • Pass: ${need}/${TEN_DAY_QS} (80%)`;
+            displayExam(buildHardQuestions(TEN_DAY_DAYS, TEN_DAY_QS));
+        }
+        function hasActiveProfile() { try { return !!localStorage.getItem('activeProfile'); } catch (e) { return false; } }
+        window.QSTenDayStartExam = startTenDayExam;
+        // Checkpoint pass hua: tohfa profile ke saath laga do aur shop/profile par dikha do
+        window.QSTenDayGiftUI = function () {
+            try {
+                if (ownedList().includes('st_ten_day')) {
+                    const eq = equippedStickers();
+                    if (!eq.includes('st_ten_day') && eq.length < MAX_STICKERS) { eq.push('st_ten_day'); lsSave(pk('equippedStickers'), eq); }
+                }
+                renderProfileStickers();
+                renderShop();
+                if (window.QSSFX) QSSFX.win();
+                showToast('🎁 Muft tohfa mila: Ilm ka Musafir sticker');
+            } catch (e) {}
+        };
 
 
         // ==========================================
@@ -1550,6 +1601,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         // --- 🛠 Admin Exam Panel ---
         let adminExam = { count: null, pass: null, showAns: false };
         function openAdminExam() {
+            if (userRole !== 'admin') return;                 // exam panel sirf admin ke liye
             document.getElementById('userDrop').classList.add('hidden');
             const sel = document.getElementById('admExDay');
             if (!sel.options.length) for (let d = 1; d <= courseData.length; d++) sel.add(new Option('Day ' + d, d));
@@ -1566,6 +1618,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             document.getElementById('admExCount').value = k === 'final' ? FINAL_QS : SILVER_QS;
         }
         function adminStartExam() {
+            if (userRole !== 'admin') return;
             const k = document.getElementById('admExKind').value;
             const c = parseInt(document.getElementById('admExCount').value, 10), pz = parseInt(document.getElementById('admExPass').value, 10);
             adminExam = {
@@ -1675,6 +1728,27 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             document.querySelectorAll('.exam-q').forEach(q => { if (q.querySelector('[data-ok="true"]')) score++; });
             recordWeak();
             const res = document.getElementById('examResult');
+
+            // 🎓 10 din ka checkpoint — pass par Games + Inaam Ghar khulte hain aur muft tohfa milta hai
+            if (examMode === 'tenDay') {
+                const need = Math.ceil(totalQs * PASS_RATIO), pct = Math.round(score / totalQs * 100);
+                if (userRole === 'admin') {
+                    res.innerHTML = `<span style="color:#b26a00;">🛠 Admin: ${score}/${totalQs} (${pct}%) — ${score >= need ? 'pass' : 'fail'} (pass ke liye ${need}). Admin preview: progress ya tohfa save nahi hua.</span>`;
+                    return;
+                }
+                if (score >= need) {
+                    if (window.QSSFX) QSSFX.win();
+                    addXP(100);
+                    if (window.QSTenDayGate) QSTenDayGate.complete();
+                    document.getElementById('submitExamBtn').classList.add('hidden');
+                    res.innerHTML = `<span style="color:green;">Mubarak! Aapne 10 din ka checkpoint pass kar liya.</span><br><span>Aapka pakka muft digital tohfa: Ilm ka Musafir sticker.</span>`;
+                    setTimeout(() => { document.getElementById('examModal').classList.add('hidden'); renderCourse(); }, 0);
+                } else {
+                    if (window.QSSFX) QSSFX.wrong();
+                    res.innerHTML = `<span style="color:red;">${score}/${totalQs} (${pct}%)</span><br><span style="color:red;">Pass ke liye ${need}/${totalQs} sahi jawab chahiye. Dobara koshish karein.</span><br><button class="exam-btn" style="margin-top:10px;" onclick="startTenDayExam()">🔁 10 din ka imtihan dein</button>`;
+                }
+                return;
+            }
 
             if (examMode === 'silver' || examMode === 'final') {
                 const isFinal = examMode === 'final';

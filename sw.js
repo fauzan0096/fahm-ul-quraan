@@ -232,7 +232,12 @@
 //       baare mein" se kabhi bhi khul sakta hai + ?reset=1 se saaf hota hai. Slides aur unke
 //       button (Skip/Agla/Shuru) ab 8 zubaanoN mein. Saath hi ?langcheck=1 — jo jumla tarjuma
 //       nahi hua wo fehrist ki shakl mein dikh jata hai.
-const CACHE_NAME = 'quran-ustad-auto-v157';
+// v159: SURAH KE HISAAB SE TARTEEB — v156 mein jo 14 naye lafz (نعمة، خير، كثير، قليل،
+//       قريب، جميل، حكمة، أمة، فتنة، قدر، عزم، أثر، ميراث، عصر) puraane lafzon ke beech
+//       aa gaye thay aur un ki ayat neeche nahi dikhti thi, ab wo apni surah/ayat ki jagah
+//       par hain aur har ek ki ayat (wordAyat + ayatText) bhi maujood hai. Tarteeq khud
+//       course.js ke aakhir mein banti hai, is liye aage jode naye din bhi sahi jagah lagen ge.
+const CACHE_NAME = 'quran-ustad-auto-v159';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
@@ -269,6 +274,7 @@ const CORE = [
     './manifest.json',
     './theme.css',
     './app.js',
+    './gate.js',
     './tools.js',
     './sounds.js',
     './icons.js',
@@ -308,6 +314,7 @@ const ASSETS = [
     './manifest.json',
     './theme.css',
     './app.js',
+    './gate.js',
     './tools.js',
     './sounds.js',
     './course.js',
