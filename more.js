@@ -51,7 +51,7 @@
     var SET = [
         { id: 'backup', ic: '💾', qi: 'save', t: 'Backup / Restore', s: 'Phone badle to progress bach jayega' },
         { id: 'install', ic: '📲', qi: 'download', t: 'App install karein', s: 'Home screen par lagayein' },
-        { id: 'lang', ic: '🌐', qi: 'globe', t: 'Zubaan', s: 'Urdu / Roman / हिंदी / English + 5 aur' },
+        { id: 'lang', ic: '🌐', qi: 'globe', t: 'Zubaan', s: 'Urdu / Roman / Hindi / English + 5 aur' },
         { id: 'theme', ic: '🌓', qi: 'sun', t: 'Theme', s: 'Raat / din ka rang' },
         { id: 'cert', ic: '🏆', qi: 'medal', t: 'Certificate', s: 'Silver / Gold sanad' },
         { id: 'about', ic: 'ℹ️', qi: 'info', t: 'App ke baare mein', s: 'Taaruf, niyat aur zubaanein' },
@@ -70,7 +70,11 @@
         try {
             if (window.QI && QI.html && it.qi) return QI.html(it.qi, 'big');
         } catch (e) {}
-        return '<span class="em">' + (it.ic || '•') + '</span>';
+        return it.ic ? '<span class="em">' + it.ic + '</span>' : '';
+    }
+    /* section ka unwan: chhota SVG icon + naam (emoji ki jagah) */
+    function sec(qi, label, emoji) {
+        return '<div class="ms-sec">' + icon({ qi: qi, ic: emoji || '' }) + ' ' + esc(label) + '</div>';
     }
 
     /* ---------- dabbe ke neeche ki chhoti line ---------- */
@@ -148,15 +152,16 @@
             'border-radius:24px 24px 0 0;border-top:3px solid var(--gold-bright);box-shadow:0 -18px 50px rgba(0,0,0,.35);' +
             'padding:12px 14px calc(22px + env(safe-area-inset-bottom))}' +
             '.ms-head{display:flex;align-items:center;gap:10px;margin:2px 2px 10px}' +
-            '.ms-t{font-size:19px;font-weight:800;line-height:1.2}' +
-            '.ms-s{font-size:12px;color:var(--text-light);line-height:1.4}' +
+            '.ms-t{font-size:19px;font-weight:800;line-height:1.35}' +
+            '.ms-s{font-size:12px;color:var(--text-light);line-height:1.55;margin-top:3px}' +
             '.ms-x{margin-inline-start:auto;flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);' +
             'background:var(--soft-bg);color:var(--text);font-size:16px;font-weight:700;cursor:pointer}' +
             '.ms-prog{background:linear-gradient(135deg,rgba(15,76,58,.08),rgba(184,146,58,.16));border:1px solid var(--border);' +
             'border-radius:16px;padding:10px 12px;margin:0 2px 6px;font-size:12.5px;line-height:1.6}' +
             '.ms-prog b{color:var(--primary)}' +
             '.ms-road{font-size:11.5px;color:var(--text-light);line-height:1.7;margin:0 2px 8px;text-align:center}' +
-            '.ms-sec{margin:14px 4px 8px;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--text-light)}' +
+            '.ms-sec{margin:16px 4px 8px;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--text-light)}' +
+            '.ms-sec .qi{font-size:14px;--qi-a:#B8923A;vertical-align:-.16em;margin-inline-end:3px}' +
             '.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
             '.ms-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;' +
             'padding:12px 6px 11px;border:1px solid var(--border);border-radius:16px;background:var(--soft-bg);color:inherit;' +
@@ -257,9 +262,9 @@
         shell(
             '<div class="ms-prog">' + prog + '</div>' +
             '<div class="ms-road">🗓️ ' + road + '</div>' +
-            '<div class="ms-sec">🎁 NAYA KHULEGA</div><div class="ms-grid">' + tiles + '</div>' +
-            '<div class="ms-sec">🕌 ROZ MARRA</div><div class="ms-grid">' + daily + '</div>' +
-            '<div class="ms-sec">⚙️ SETTINGS</div>' +
+            sec('shop', 'NAYA KHULEGA', '🎁') + '<div class="ms-grid">' + tiles + '</div>' +
+            sec('arkan', 'ROZ MARRA', '🕌') + '<div class="ms-grid">' + daily + '</div>' +
+            sec('gear', 'SETTINGS', '⚙️') +
             '<button type="button" class="ms-row" onclick="FQMore.settings()">' +
                 '<span class="ic">' + icon({ qi: 'gear', ic: '⚙️' }) + '</span><span class="mid"><b>Settings</b><small>Backup, install, zubaan, theme, certificate' +
                 (isAdmin() ? ' + admin panel' : '') + '</small></span><span class="ar">›</span></button>' +
@@ -281,11 +286,11 @@
         css();
         var rows = SET.map(function (it) { return sRow(it); }).join('');
         var adm = isAdmin()
-            ? '<div class="ms-sec">🛠️ ADMIN PANEL</div>' + SET_ADMIN.map(function (it) { return sRow(it); }).join('')
+            ? sec('gear', 'ADMIN PANEL', '🛠️') + SET_ADMIN.map(function (it) { return sRow(it); }).join('')
             : '';
         shell(
             '<button type="button" class="ms-back" onclick="FQMore.open()">‹ More</button>' +
-            '<div class="ms-sec">⚙️ APP</div>' + rows + adm +
+            sec('gear', 'APP', '⚙️') + rows + adm +
             '<div class="ms-foot">Backup ke baghair phone badalne par progress ja sakta hai — mahine me ek baar backup lein.</div>',
             'Settings', 'App ki saari settings ek jagah'
         );

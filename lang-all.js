@@ -127,6 +127,15 @@
         es: [[/^Day (\d+)$/, 'Día $1'], [/^Day (\d+) Exam$/, 'Examen del día $1'], [/^Lvl (\d+) • (\d+) XP$/, 'Niv. $1 • $2 XP'], [/^Read (\d+) \/ (\d+) words$/, '$1 / $2 palabras leídas'], [/^All ayahs of this day \((\d+)\)$/, 'Todas las aleyas del día ($1)'], [/^All ayahs \((\d+)\)$/, 'Todas las aleyas ($1)'], [/^(\d+) days left$/, 'Quedan $1 días'], [/^About (.+)$/, 'Sobre $1']]
     };
 
+    /* neeche ki bar ke chhote label (badge ki tarah) — 8 zubaanein */
+    var LB = {
+        tasbeeh: ['تسبیح', 'Tasbeeh', 'तस्बीह', 'Tasbeeh', 'तस्बीह', 'تسبيح', 'Tasbih', 'Tasbih'],
+        more: ['مزید', 'More', 'और', 'More', 'अधिक', 'المزيد', 'Plus', 'Más'],
+        sabaq: ['سبق', 'Sabaq', 'सबक़', 'Lessons', 'धडे', 'الدروس', 'Leçons', 'Lecciones'],
+        dua: ['دعائیں', 'Duaein', 'दुआएँ', 'Duas', 'दुआ', 'الأدعية', 'Invocations', 'Súplicas'],
+        quran: ['قرآن', 'Quran', 'क़ुरआन', 'Quran', 'कुरआन', 'القرآن', 'Coran', 'Corán']
+    };
+
     Object.keys(M).forEach(function (k) {
         var v = M[k];
         for (var i = 0; i < ORD.length; i++) {
@@ -136,6 +145,19 @@
             var x = X[l] || (X[l] = {});
             var d = x.dict || (x.dict = {});
             if (d[k] == null) d[k] = s;
+        }
+    });
+
+    // bar/tiles ke label (data-lb) — 4 purani zubaan (u/hi/en/ro) + 4 nayi, sab ek jagah
+    var LL = ['u', 'ro', 'hi', 'en', 'mr', 'ar', 'fr', 'es'];
+    Object.keys(LB).forEach(function (k) {
+        var v = LB[k];
+        for (var i = 0; i < LL.length; i++) {
+            if (!v[i]) continue;
+            var l = LL[i];
+            var x = X[l] || (X[l] = {});
+            var lb = x.lb || (x.lb = {});
+            if (lb[k] == null) lb[k] = v[i];
         }
     });
 

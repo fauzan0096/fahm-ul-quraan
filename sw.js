@@ -262,7 +262,10 @@
 // v164: PRO LOOK — More sheet ke dabbe ab app ke apne SVG icons (purane home tiles jaisa ek hi
 //       style, theme ke rang), nav ke label 2 line mein (Español/Marathi par kata nahi), dua page ke
 //       category pills ab sikurte nahi (flex:0 0 auto) — pehle ek doosre par chadh jate thay.
-const CACHE_NAME = 'quran-ustad-auto-v164';
+// v165: POLISH — neeche ki bar ke label (tiles) bhi 8 zubaanoN mein (tasbeeh/More/Sabaq/Duaein/
+//       Quran), More ke section unwan ab emoji ki jagah app ke SVG icons, sheet ke unwan ke neeche
+//       thodi jagah (Nastaliq ke lafz kate nahi), Zubaan ki line Latin "Hindi" (Devanagari squeeze na ho).
+const CACHE_NAME = 'quran-ustad-auto-v165';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
