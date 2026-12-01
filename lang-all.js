@@ -98,6 +98,9 @@
         'Reward Store (Shop)': ['انعام گھر (شاپ)', 'इनाम घर (शॉप)', 'Reward Store (Shop)', 'इनाम घर (शॉप)', 'بيت الجوائز (المتجر)', 'Boutique des récompenses', 'Tienda de premios'],
         'Report a mistake': ['غلطی بتائیں', 'ग़लती बताएँ', 'Report a mistake', 'चूक कळवा', 'أبلغ عن خطأ', 'Signaler une erreur', 'Informar de un error'],
         'Default Theme (purchases stay safe)': ['ڈیفالٹ تھیم (خریداری محفوظ)', 'डिफ़ॉल्ट थीम (खरीदारी सुरक्षित)', '', 'डीफॉल्ट थीम (खरेदी सुरक्षित)', 'المظهر الافتراضي (المشتريات محفوظة)', 'Thème par défaut (achats conservés)', 'Tema predeterminado (compras intactas)'],
+        'Pehle 10 din ke sabaq mukammal karein.': ['پہلے 10 دن کے سبق مکمل کریں۔', 'पहले 10 दिनों के सबक़ पूरे करें।', 'Complete the first 10 days of lessons.', 'पहिल्या १० दिवसांचे धडे पूर्ण करा.', 'أكمل دروس الأيام العشرة الأولى.', 'Terminez les leçons des 10 premiers jours.', 'Completa las lecciones de los primeros 10 días.'],
+        'Pehle 10 din ke alfaz yaad karein': ['پہلے 10 دن کے الفاظ یاد کریں', 'पहले 10 दिनों के शब्द याद करें', 'Memorise the first 10 days of words', 'पहिल्या १० दिवसांचे शब्द पाठ करा', 'احفظ كلمات الأيام العشرة الأولى', 'Mémorisez les mots des 10 premiers jours', 'Memoriza las palabras de los primeros 10 días'],
+        'Roz marra': ['روز مرہ', 'रोज़मर्रा', 'Everyday', 'रोजचे', 'اليومية', 'Quotidien', 'Diario'],
         'Logout': ['لاگ آؤٹ', 'लॉग आउट', 'Logout', 'लॉग आउट', 'تسجيل الخروج', 'Déconnexion', 'Cerrar sesión'],
 
         /* ---- More sheet ---- */
@@ -166,11 +169,28 @@
         }
     });
 
+    /* number wale jumle (Day 1 / Lvl 1 • 0 XP …) — har zubaan ke apne pattern */
     Object.keys(P).forEach(function (l) {
         var x = X[l] || (X[l] = {});
         var pat = x.pat || (x.pat = []);
         var seen = {};
         for (var i = 0; i < pat.length; i++) { try { seen[String(pat[i][0])] = 1; } catch (e) {} }
         P[l].forEach(function (row) { if (!seen[String(row[0])]) pat.push(row); });
+    });
+
+    /* Qari ki download wali line (us din ki ayaat ki ginti badalti hai — $1) */
+    var QRE = /^Qari Mishary Alafasy · is din ki (\d+) ayaat download karke rakh sakte hain \(net ke bina sunne ke liye\)$/;
+    var QL = {
+        u: 'قاری مشاری الفاسی · اس دن کی $1 آیات ڈاؤن لوڈ کر کے رکھ سکتے ہیں (بغیر انٹرنیٹ سننے کے لیے)',
+        hi: 'क़ारी मिशारी अलफ़ासी · इस दिन की $1 आयतें डाउनलोड करके रख सकते हैं (बिना इंटरनेट सुनने के लिए)',
+        mr: 'क़ारी मिशारी अलफासी · या दिवसाच्या $1 आयती डाउनलोड करून ठेवू शकता (इंटरनेटशिवाय ऐकण्यासाठी)',
+        ar: 'القارئ مشاري العفاسي · يمكنك تنزيل آيات هذا اليوم ($1) للاستماع دون إنترنت',
+        fr: 'Qari Mishary Alafasy · vous pouvez télécharger les $1 versets de ce jour (pour écouter hors ligne)',
+        es: 'Qari Mishary Alafasy · puedes descargar las $1 aleyas de este día (para escuchar sin internet)'
+    };
+    Object.keys(QL).forEach(function (l) {
+        var x = X[l] || (X[l] = {});
+        var pat = x.pat || (x.pat = []);
+        pat.push([QRE, QL[l]]);
     });
 })();

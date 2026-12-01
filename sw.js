@@ -267,7 +267,11 @@
 //       thodi jagah (Nastaliq ke lafz kate nahi), Zubaan ki line Latin "Hindi" (Devanagari squeeze na ho).
 // v166: More sheet ke section unwan aur footer bhi chuni hui zubaan mein (SETTINGS / ADMIN PANEL /
 //       "Backup, install, zubaan…" / footer ki do lines) — Roman mail na rahe.
-const CACHE_NAME = 'quran-ustad-auto-v166';
+// v167: ZUBAAN CHECK — jo 2 Roman jumle bache thay theek: checkpoint card ki "Pehle 10 din ke
+//       sabaq mukammal karein." aur Qari ki download wali line ("…is din ki 8 ayaat download…")
+//       — ab 8 zubaanoN mein. (Langcheck ki baqi fehrist jaan boojh kar Roman/Arabi hai: brand,
+//       naam, A−/A+, lafz ki transliteration aur surah ki reference.)
+const CACHE_NAME = 'quran-ustad-auto-v167';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
