@@ -244,7 +244,13 @@
 //       (Day 11, 13, 15, 18, 21) aur ek baar "✨ Naya" dikhta hai. Roz marra wali cheezein
 //       (namaz, qibla, tasbeeh, yaad, Ramadan, backup) hamesha khuli. Backup ki yaad ab ek
 //       app-session mein bhi ek hi baar aati hai. Home ka purana quick-nav aur mini-row chhupa diya.
-const CACHE_NAME = 'quran-ustad-auto-v160';
+// v161: MORE — dabbe purane home tiles ki tarah (3-kolum grid), aur khulne ka nizam ek mahine
+//       tak phaila: Games Day 10 · Inaam Ghar Day 13 · Seerat 16 · Arkan 19 · Nahw-Sarf 22 ·
+//       Tajweed 25 · 99 Naam 28 (har 3 din me ek). Roz marra ke dabbe hamesha khule. Settings
+//       ek alag parde mein: backup, install, zubaan, theme, certificate, app ke baare mein,
+//       galti batayein, logout — aur admin ke liye Exam Panel, Admin Certificate Panel,
+//       Profile delete, App/cache reset.
+const CACHE_NAME = 'quran-ustad-auto-v161';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
