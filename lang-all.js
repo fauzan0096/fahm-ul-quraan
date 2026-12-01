@@ -102,6 +102,11 @@
 
         /* ---- More sheet ---- */
         'Settings': ['سیٹنگز', 'सेटिंग्स', 'Settings', 'सेटिंग्ज', 'الإعدادات', 'Réglages', 'Ajustes'],
+        'SETTINGS': ['سیٹنگز', 'सेटिंग्स', '', 'सेटिंग्ज', 'الإعدادات', 'RÉGLAGES', 'AJUSTES'],
+        'ADMIN PANEL': ['ایڈمن پینل', 'एडमिन पैनल', '', 'अ‍ॅडमिन पॅनेल', 'لوحة المدير', 'PANNEAU ADMIN', 'PANEL DE ADMIN'],
+        'Backup, install, zubaan, theme, certificate': ['بیک اپ، انسٹال، زبان، تھیم، سرٹیفکیٹ', 'बैकअप, इंस्टॉल, ज़बान, थीम, सर्टिफ़िकेट', '', 'बॅकअप, इन्स्टॉल, भाषा, थीम, प्रमाणपत्र', 'نسخ احتياطي، تثبيت، لغة، مظهر، شهادة', 'Sauvegarde, installation, langue, thème, certificat', 'Copia, instalación, idioma, tema, certificado'],
+        'Sabaq pehle — baaki sab waqt ke saath khulta rehta hai.': ['پہلے سبق — باقی سب وقت کے ساتھ کھلتا رہتا ہے۔', 'पहले सबक़ — बाक़ी सब वक़्त के साथ खुलता रहता है।', '', 'आधी धडा — बाकी सर्व वेळेनुसार उघडत राहते.', 'الدرس أولًا — والباقي يُفتح مع الوقت.', 'La leçon d’abord — le reste s’ouvre avec le temps.', 'Primero la lección: lo demás se abre con el tiempo.'],
+        'Backup ke baghair phone badalne par progress ja sakta hai — mahine me ek baar backup lein.': ['بیک اپ کے بغیر فون بدلنے پر پروگریس جا سکتی ہے — مہینے میں ایک بار بیک اپ لے لیں۔', 'बैकअप के बिना फ़ोन बदलने पर प्रोग्रेस जा सकती है — महीने में एक बार बैकअप ले लें।', '', 'बॅकअपशिवाय फोन बदलल्यास प्रगती जाऊ शकते — महिन्यातून एकदा बॅकअप घ्या.', 'قد تفقد تقدمك عند تغيير الهاتف بدون نسخة احتياطية — خذ نسخة مرة في الشهر.', 'Sans sauvegarde, changer de téléphone peut faire perdre votre progression — sauvegardez une fois par mois.', 'Sin copia, cambiar de teléfono puede perder tu progreso: haz una copia al mes.'],
         'ROZ MARRA': ['روز مرہ', 'रोज़मर्रा', '', 'रोजचे', 'اليومية', 'Quotidien', 'Diario'],
         'NAYA KHULEGA': ['نیا کھلے گا', 'नया खुलेगा', '', 'नवीन उघडेल', 'يفتح جديد', 'Nouveau à venir', 'Nuevo por abrir'],
         'Sab kuch ek jagah': ['سب کچھ ایک جگہ', 'सब कुछ एक जगह', '', 'सर्व एकाच ठिकाणी', 'كل شيء في مكان واحد', 'Tout au même endroit', 'Todo en un lugar'],
