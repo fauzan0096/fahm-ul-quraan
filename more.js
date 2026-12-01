@@ -158,7 +158,7 @@
             '.ms-tile .nm{font-size:12px;font-weight:800;line-height:1.35;display:block}' +
             '.ms-tile .sb{font-size:10.5px;color:var(--text-light);line-height:1.3;display:block}' +
             '.ms-tile .chip{display:inline-block;margin-top:1px;font-size:9.5px;font-weight:800;padding:3px 7px;' +
-            'border-radius:999px;background:rgba(156,59,46,.14);color:#9C3B2E;line-height:1.25} +
+            'border-radius:999px;background:rgba(156,59,46,.14);color:#9C3B2E;line-height:1.25}' +
             '.ms-tile.lock{opacity:.7;border-style:dashed}' +
             '.ms-tile.new{border-color:var(--gold-bright);box-shadow:0 0 0 2px rgba(217,182,90,.28)}' +
             '.ms-tile.new .chip{background:linear-gradient(180deg,#E3C36E,#C79F3F);color:#2A2008}' +

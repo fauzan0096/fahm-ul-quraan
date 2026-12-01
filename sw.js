@@ -250,7 +250,16 @@
 //       ek alag parde mein: backup, install, zubaan, theme, certificate, app ke baare mein,
 //       galti batayein, logout — aur admin ke liye Exam Panel, Admin Certificate Panel,
 //       Profile delete, App/cache reset.
-const CACHE_NAME = 'quran-ustad-auto-v161';
+// v162: ZUBAAN KA MILA-JULA KHATAM — nayi file lang-all.js: UI ke jo jumle (English ya Roman)
+//       kisi zubaan mein tarjuma nahi thay (Start, Open, Download, Share, Skip, Exam, Welcome…,
+//       Today's Ayah + Sunnah, Adhan Times, Qibla Finder, Lessons, More, Settings, admin/certificate
+//       ke sab label, user menu ke labels) — unke 8 zubaanoN ke tarjuma jod diye, aur "Day 1",
+//       "Read 0 / 10 words", "Lvl 1 • 0 XP", "69 days left" jaise number wale jumle bhi.
+//       Ye FQ_XLANG ke dict/pat mein milta hai, is liye app.js ka wahi purana engine chalta hai.
+// v163: MORE FIX — more.js ke CSS mein ek single quote chhoot gayi thi (`line-height:1.25} +`),
+//       is liye poori file parse hi nahi hoti thi aur "More" tab dabane par kuch nahi hota tha
+//       (openMore nahi banta tha). Ab theek — cache v163 se nayi file jayegi.
+const CACHE_NAME = 'quran-ustad-auto-v163';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
@@ -301,6 +310,7 @@ const CORE = [
     './tools-lang.js',
     './ui-extra.js',
     './lang-more.js',
+    './lang-all.js',
     './dua-lang.js'
 ];
 
@@ -338,6 +348,7 @@ const ASSETS = [
     './daily-lang.js',
     './lang-extra.js',
     './lang-more.js',
+    './lang-all.js',
     './tajweed-lang.js',
     './dua-lang.js',
     './dua.js',
