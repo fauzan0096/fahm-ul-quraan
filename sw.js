@@ -259,7 +259,10 @@
 // v163: MORE FIX — more.js ke CSS mein ek single quote chhoot gayi thi (`line-height:1.25} +`),
 //       is liye poori file parse hi nahi hoti thi aur "More" tab dabane par kuch nahi hota tha
 //       (openMore nahi banta tha). Ab theek — cache v163 se nayi file jayegi.
-const CACHE_NAME = 'quran-ustad-auto-v163';
+// v164: PRO LOOK — More sheet ke dabbe ab app ke apne SVG icons (purane home tiles jaisa ek hi
+//       style, theme ke rang), nav ke label 2 line mein (Español/Marathi par kata nahi), dua page ke
+//       category pills ab sikurte nahi (flex:0 0 auto) — pehle ek doosre par chadh jate thay.
+const CACHE_NAME = 'quran-ustad-auto-v164';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab

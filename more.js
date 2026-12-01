@@ -29,41 +29,49 @@
     /* ---------- naye dabbe: kab khulte hain (course ka din) ---------- */
     /* Day 10 games, phir har 3 din me ek — taqreeban ek mahina (Day 28). */
     var LEARN = [
-        { id: 'games', ic: '🎮', t: 'Games', s: 'Ilm ke khel', at: 10, gate: true },
-        { id: 'shop', ic: '🎁', t: 'Inaam Ghar', s: 'XP se sticker', at: 13, gate: true },
-        { id: 'seerat', ic: '📜', t: 'Seerat', s: 'Nabi ﷺ ki zindagi', at: 16 },
-        { id: 'arkan', ic: '🕌', t: 'Arkan-e-Islam', s: 'Namaz, roza, zakat', at: 19 },
-        { id: 'nahw', ic: '✏️', t: 'Nahw-Sarf', s: 'Arabi grammar', at: 22 },
-        { id: 'tajweed', ic: '🎙️', t: 'Tajweed', s: 'Quran sahi ada', at: 25 },
-        { id: 'asma', ic: '🌸', t: '99 Naam', s: 'Asma-ul-Husna', at: 28 }
+        { id: 'games', ic: '🎮', qi: 'games', t: 'Games', s: 'Ilm ke khel', at: 10, gate: true },
+        { id: 'shop', ic: '🎁', qi: 'shop', t: 'Inaam Ghar', s: 'XP se sticker', at: 13, gate: true },
+        { id: 'seerat', ic: '📜', qi: 'seerat', t: 'Seerat', s: 'Nabi ﷺ ki zindagi', at: 16 },
+        { id: 'arkan', ic: '🕌', qi: 'arkan', t: 'Arkan-e-Islam', s: 'Namaz, roza, zakat', at: 19 },
+        { id: 'nahw', ic: '✏️', qi: 'grammar', t: 'Nahw-Sarf', s: 'Arabi grammar', at: 22 },
+        { id: 'tajweed', ic: '🎙️', qi: 'tajweed', t: 'Tajweed', s: 'Quran sahi ada', at: 25 },
+        { id: 'asma', ic: '🌸', qi: 'asma', t: '99 Naam', s: 'Asma-ul-Husna', at: 28 }
     ];
 
     /* ---------- roz marra: hamesha khule ---------- */
     var DAILY = [
-        { id: 'namaz', ic: '🕰️', t: 'Namaz ke auqaat', at: 0 },
-        { id: 'qibla', ic: '🧭', t: 'Qibla', at: 0 },
-        { id: 'tasbeeh', ic: '📿', t: 'Tasbeeh', at: 0 },
-        { id: 'yaad', ic: '🔔', t: 'Roz ki yaad', at: 0, inner: true },
-        { id: 'ramadan', ic: '🌙', t: 'Ramadan', at: 0, info: true }
+        { id: 'namaz', ic: '🕰️', qi: 'clock', t: 'Namaz ke auqaat', at: 0 },
+        { id: 'qibla', ic: '🧭', qi: 'qibla', t: 'Qibla', at: 0 },
+        { id: 'tasbeeh', ic: '📿', qi: 'tasbeeh', t: 'Tasbeeh', at: 0 },
+        { id: 'yaad', ic: '🔔', qi: 'bell', t: 'Roz ki yaad', at: 0, inner: true },
+        { id: 'ramadan', ic: '🌙', qi: 'moon', t: 'Ramadan', at: 0, info: true }
     ];
 
     /* ---------- settings ---------- */
     var SET = [
-        { id: 'backup', ic: '💾', t: 'Backup / Restore', s: 'Phone badle to progress bach jayega' },
-        { id: 'install', ic: '📲', t: 'App install karein', s: 'Home screen par lagayein' },
-        { id: 'lang', ic: '🌐', t: 'Zubaan', s: 'Urdu / Roman / हिंदी / English + 5 aur' },
-        { id: 'theme', ic: '🌓', t: 'Theme', s: 'Raat / din ka rang' },
-        { id: 'cert', ic: '🏆', t: 'Certificate', s: 'Silver / Gold sanad' },
-        { id: 'about', ic: 'ℹ️', t: 'App ke baare mein', s: 'Taaruf, niyat aur zubaanein' },
-        { id: 'bug', ic: '✉️', t: 'Galti batayein', s: 'Lafz, dua ya ayat ki islah' },
-        { id: 'logout', ic: '🚪', t: 'Logout', s: 'Sirf session band — progress safe rehta hai' }
+        { id: 'backup', ic: '💾', qi: 'save', t: 'Backup / Restore', s: 'Phone badle to progress bach jayega' },
+        { id: 'install', ic: '📲', qi: 'download', t: 'App install karein', s: 'Home screen par lagayein' },
+        { id: 'lang', ic: '🌐', qi: 'globe', t: 'Zubaan', s: 'Urdu / Roman / हिंदी / English + 5 aur' },
+        { id: 'theme', ic: '🌓', qi: 'sun', t: 'Theme', s: 'Raat / din ka rang' },
+        { id: 'cert', ic: '🏆', qi: 'medal', t: 'Certificate', s: 'Silver / Gold sanad' },
+        { id: 'about', ic: 'ℹ️', qi: 'info', t: 'App ke baare mein', s: 'Taaruf, niyat aur zubaanein' },
+        { id: 'bug', ic: '✉️', qi: 'mail', t: 'Galti batayein', s: 'Lafz, dua ya ayat ki islah' },
+        { id: 'logout', ic: '🚪', qi: 'exit', t: 'Logout', s: 'Sirf session band — progress safe rehta hai' }
     ];
     var SET_ADMIN = [
-        { id: 'exampanel', ic: '🛠️', t: 'Exam Panel (Admin)', s: 'Koi bhi exam, jitni baar chahein' },
-        { id: 'admincert', ic: '🏅', t: 'Admin Certificate Panel', s: 'Kisi bhi naam ki sanad banayein' },
-        { id: 'delprofile', ic: '🗑️', t: 'Profile delete', s: 'Chuni hui profile ka data mitayein' },
-        { id: 'reset', ic: '🧹', t: 'App / cache reset', s: 'Purana cache saaf — progress safe' }
+        { id: 'exampanel', ic: '🛠️', qi: 'gear', t: 'Exam Panel (Admin)', s: 'Koi bhi exam, jitni baar chahein' },
+        { id: 'admincert', ic: '🏅', qi: 'medal', t: 'Admin Certificate Panel', s: 'Kisi bhi naam ki sanad banayein' },
+        { id: 'delprofile', ic: '🗑️', qi: 'trash', t: 'Profile delete', s: 'Chuni hui profile ka data mitayein' },
+        { id: 'reset', ic: '🧹', qi: 'refresh', t: 'App / cache reset', s: 'Purana cache saaf — progress safe' }
     ];
+
+    /* app ke apne SVG icons (purane home tiles jaisa ek hi style) — na mile to emoji */
+    function icon(it) {
+        try {
+            if (window.QI && QI.html && it.qi) return QI.html(it.qi, 'big');
+        } catch (e) {}
+        return '<span class="em">' + (it.ic || '•') + '</span>';
+    }
 
     /* ---------- dabbe ke neeche ki chhoti line ---------- */
     function subNamaz() {
@@ -114,7 +122,7 @@
             : it.id === 'yaad' ? subYaad()
             : (it.s || '');
         if (state === 'lock') sub = '';            // band dabbe par sirf taala saaf dikhe
-        var inner = '<span class="ic">' + it.ic + '</span><span class="nm">' + esc(it.t) + '</span>' +
+        var inner = '<span class="ic">' + icon(it) + '</span><span class="nm">' + esc(it.t) + '</span>' +
             (sub ? '<span class="sb">' + esc(sub) + '</span>' : '') +
             (chip ? '<span class="chip">' + esc(chip) + '</span>' : '');
         if (it.inner) {
@@ -153,8 +161,13 @@
             '.ms-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;' +
             'padding:12px 6px 11px;border:1px solid var(--border);border-radius:16px;background:var(--soft-bg);color:inherit;' +
             'font:inherit;text-align:center;cursor:pointer;min-height:112px}' +
-            '.ms-tile .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;' +
-            'background:linear-gradient(145deg,rgba(15,76,58,.10),rgba(199,158,63,.24))}' +
+            '.ms-tile .ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;' +
+            'background:linear-gradient(145deg,rgba(15,76,58,.10),rgba(199,158,63,.26));box-shadow:inset 0 0 0 1px rgba(184,146,58,.22)}' +
+            '.ms-tile .ic .qi{font-size:26px;--qi-a:#B8923A}' +
+            '.ms-tile.lock .ic{background:linear-gradient(145deg,rgba(120,120,120,.14),rgba(160,160,160,.10));box-shadow:inset 0 0 0 1px rgba(120,120,120,.18)}' +
+            '.ms-tile.lock .ic .qi{--qi-a:#8C8C8C;opacity:.85}' +
+            '.ms-row .ic .qi{font-size:21px;--qi-a:#B8923A}' +
+            '.ic .em{font-size:24px;line-height:1}' +
             '.ms-tile .nm{font-size:12px;font-weight:800;line-height:1.35;display:block}' +
             '.ms-tile .sb{font-size:10.5px;color:var(--text-light);line-height:1.3;display:block}' +
             '.ms-tile .chip{display:inline-block;margin-top:1px;font-size:9.5px;font-weight:800;padding:3px 7px;' +
@@ -169,7 +182,8 @@
             'font-weight:800;font-size:11px;cursor:pointer}' +
             '.ms-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin-bottom:8px;border:1px solid var(--border);' +
             'border-radius:16px;background:var(--soft-bg);color:inherit;text-align:start;font:inherit;cursor:pointer}' +
-            '.ms-row .ic{font-size:20px;line-height:1;flex:0 0 auto}' +
+            '.ms-row .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;' +
+            'background:linear-gradient(145deg,rgba(15,76,58,.08),rgba(199,158,63,.18));box-shadow:inset 0 0 0 1px rgba(184,146,58,.18)}' +
             '.ms-row .mid{flex:1;min-width:0;display:block}' +
             '.ms-row b{display:block;font-size:14px;font-weight:800;line-height:1.3}' +
             '.ms-row small{display:block;font-size:12px;color:var(--text-light);line-height:1.5;margin-top:2px}' +
@@ -247,7 +261,7 @@
             '<div class="ms-sec">🕌 ROZ MARRA</div><div class="ms-grid">' + daily + '</div>' +
             '<div class="ms-sec">⚙️ SETTINGS</div>' +
             '<button type="button" class="ms-row" onclick="FQMore.settings()">' +
-                '<span class="ic">⚙️</span><span class="mid"><b>Settings</b><small>Backup, install, zubaan, theme, certificate' +
+                '<span class="ic">' + icon({ qi: 'gear', ic: '⚙️' }) + '</span><span class="mid"><b>Settings</b><small>Backup, install, zubaan, theme, certificate' +
                 (isAdmin() ? ' + admin panel' : '') + '</small></span><span class="ar">›</span></button>' +
             '<div class="ms-foot">Sabaq pehle — baaki sab waqt ke saath khulta rehta hai.</div>',
             'More', 'Sab kuch ek jagah'
@@ -259,7 +273,7 @@
 
     function sRow(it) {
         return '<button type="button" class="ms-row" onclick="FQMore.tap(\'' + it.id + '\')">' +
-            '<span class="ic">' + it.ic + '</span><span class="mid"><b>' + esc(it.t) + '</b><small>' + esc(it.s) + '</small></span>' +
+            '<span class="ic">' + icon(it) + '</span><span class="mid"><b>' + esc(it.t) + '</b><small>' + esc(it.s) + '</small></span>' +
             '<span class="ar">›</span></button>';
     }
 

@@ -44,7 +44,35 @@
     /* Profile */
     user: '<circle cx="16" cy="11.2" r="5.6"/><path d="M5.2 27c.7-5.6 5.2-9 10.8-9s10.1 3.4 10.8 9"/><path ' + A + ' d="M12.8 11.2h6.4" fill="none"/>',
     /* More — teen nuqte (neeche ki bar ka aakhri tab) */
-    more: '<circle class="af" cx="9.2" cy="16" r="2.5"/><circle class="af" cx="16" cy="16" r="2.5"/><circle class="af" cx="22.8" cy="16" r="2.5"/>'
+    more: '<circle class="af" cx="9.2" cy="16" r="2.5"/><circle class="af" cx="16" cy="16" r="2.5"/><circle class="af" cx="22.8" cy="16" r="2.5"/>',
+    /* Namaz ke auqaat — ghari */
+    clock: '<circle cx="16" cy="16" r="11.4"/><path d="M16 8.6V16l5.6 3.4"/><path ' + A + ' d="M16 4.6V2.6M27.4 16h2" fill="none"/>',
+    /* Qibla — compass + Kaaba */
+    qibla: '<circle cx="16" cy="16" r="11.4"/><path d="M16 4.6v2.2M16 25.2v2.2M4.6 16h2.2M25.2 16h2.2"/><path class="af" d="M21.6 10.4l-2.4 6.4-6.4 2.4 2.4-6.4z"/><circle class="af" cx="16" cy="16" r="1.5"/>',
+    /* Ramadan — chaand */
+    moon: '<path d="M20.4 5.4a11 11 0 1 0 6.2 17.2A9.2 9.2 0 0 1 20.4 5.4z"/><path class="af" d="M24.4 8.2l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z"/>',
+    /* Backup — daba + neeche teer */
+    save: '<path d="M6.4 9.4h11.2v13.2H6.4z"/><path d="M9.4 9.4V6.2h5.2v3.2"/><path class="af" d="M22.6 13v9.6M19.4 19.6l3.2 3.2 3.2-3.2"/>',
+    /* Install — tray mein teer */
+    download: '<path d="M6.6 20.4v4.2a1.6 1.6 0 0 0 1.6 1.6h15.6a1.6 1.6 0 0 0 1.6-1.6v-4.2"/><path class="af" d="M16 4.4v13M11.4 13l4.6 4.6L20.6 13"/>',
+    /* Zubaan — duniya */
+    globe: '<circle cx="16" cy="16" r="11.4"/><path d="M4.8 16h22.4"/><path d="M16 4.6c3.4 3.6 3.4 19.2 0 22.8M16 4.6c-3.4 3.6-3.4 19.2 0 22.8"/><path ' + A + ' d="M8.6 9.4c2.2 1.2 12.6 1.2 14.8 0M8.6 22.6c2.2-1.2 12.6-1.2 14.8 0" fill="none"/>',
+    /* Theme — sooraj */
+    sun: '<circle cx="16" cy="16" r="6"/><path d="M16 2.6v3.2M16 26.2v3.2M2.6 16h3.2M26.2 16h3.2M6.6 6.6l2.3 2.3M23.1 23.1l2.3 2.3M25.4 6.6l-2.3 2.3M8.9 23.1l-2.3 2.3"/><circle class="af" cx="16" cy="16" r="2.4"/>',
+    /* Certificate — medal */
+    medal: '<circle cx="16" cy="19.6" r="7.6"/><path d="M11.4 12.6L7.6 3.6h5.2l3.2 6.6 3.2-6.6h5.2l-3.8 9" /><path class="af" d="M16 15.4l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/>',
+    /* About — i */
+    info: '<circle cx="16" cy="16" r="11.4"/><path d="M16 14.2v7.4"/><circle class="af" cx="16" cy="10.2" r="1.7"/>',
+    /* Galti batayein — khat */
+    mail: '<path d="M4.4 9.4h23.2v13.2H4.4z"/><path class="af" d="M4.4 9.4l11.6 8 11.6-8"/>',
+    /* Logout — darwaza + teer */
+    exit: '<path d="M13.4 4.6H6.6a1.8 1.8 0 0 0-1.8 1.8v18.2a1.8 1.8 0 0 0 1.8 1.8h6.8"/><path d="M20.4 10.4L26.6 16l-6.2 5.6"/><path class="af" d="M11.4 16h14.4" fill="none"/>',
+    /* Settings — gear */
+    gear: '<circle cx="16" cy="16" r="4.4"/><path d="M16 3.4v3.6M16 25v3.6M3.4 16h3.6M25 16h3.6M7.2 7.2l2.6 2.6M22.2 22.2l2.6 2.6M24.8 7.2l-2.6 2.6M9.8 22.2l-2.6 2.6"/><circle class="af" cx="16" cy="16" r="1.7"/>',
+    /* Delete — dabba (trash) */
+    trash: '<path d="M6.6 9.4h18.8"/><path d="M9.4 9.4l1.2 16.2a1.8 1.8 0 0 0 1.8 1.6h7.2a1.8 1.8 0 0 0 1.8-1.6l1.2-16.2"/><path d="M12.4 9.4V6.2h7.2v3.2"/><path ' + A + ' d="M13.6 14v8M18.4 14v8" fill="none"/>',
+    /* Reset — gol teer */
+    refresh: '<path d="M26.2 16a10.2 10.2 0 1 1-3-7.2"/><path class="af" d="M26.6 4.6v5.2h-5.2"/>'
   };
 
   function sprite() {
