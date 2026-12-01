@@ -478,18 +478,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 <button id="startExamBtn" class="exam-btn" onclick="startWordExam()">📝 Day 1 Exam</button>
             </div>
 
-            <nav class="quick" aria-label="Seekhein aur khelein">
-                <a href="quran.html" class="top-link-btn"><span class="ti" data-tone="emerald"><i class="qi" data-qi="quran"></i></span><span data-lb="quran">Quran</span></a>
-                <a href="#courseGrid" class="top-link-btn" onclick="event.preventDefault();var g=document.getElementById('courseGrid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});"><span class="ti" data-tone="gold"><i class="qi" data-qi="sabaq"></i></span><span data-lb="sabaq">Sabaq</span></a>
-                <a href="games.html" class="top-link-btn" onclick="return openGames(event)"><span class="ti" data-tone="blue"><i class="qi" data-qi="games"></i></span><span data-lb="games">Games</span></a>
-                <a href="tajweed.html" class="top-link-btn"><span class="ti" data-tone="teal"><i class="qi" data-qi="tajweed"></i></span><span data-lb="tajweed">Tajweed</span></a>
-                <a href="dua.html" class="top-link-btn"><span class="ti" data-tone="rose"><i class="qi" data-qi="dua"></i></span><span data-lb="dua">Duaein</span></a>
-                <a href="asma.html" class="top-link-btn"><span class="ti" data-tone="plum"><i class="qi" data-qi="asma"></i></span><span data-lb="asma">99 Naam</span></a>
-                <a href="arabic-grammar.html" id="grammarLink" class="top-link-btn"><span class="ti" data-tone="blue"><i class="qi" data-qi="grammar"></i></span><span data-lb="grammar">Nahw-Sarf</span></a>
-                <a href="#" id="seeratLink" class="top-link-btn" onclick="openSeerat();return false;"><span class="ti" data-tone="gold"><i class="qi" data-qi="seerat"></i></span><span data-lb="seerat">Seerat</span></a>
-                <a href="arkan.html" id="arkanLink" class="top-link-btn"><span class="ti" data-tone="emerald"><i class="qi" data-qi="arkan"></i></span><span data-lb="arkan">Arkan‑e‑<wbr>Islam</span></a>
-            </nav>
-
             <div class="ayat-card" onclick="showDailyAyat()" role="button" tabindex="0">
                 <div class="dg-icon"><i class="qi" data-qi="spark"></i></div>
                 <div class="dg-content">
@@ -505,14 +493,13 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
                 <div id="wsOut" class="ws-out"></div>
             </div>
 
-            <div class="mini-row">
+            <!-- Roz marra ke tools (namaz, tasbeeh, qibla, Ramadan, roz ki yaad) ab neeche ki bar ke
+                 "More" tab mein hain — yahan sirf chhupe hue dabbe hain, taake tools.js unhein bhar sake
+                 aur "Roz ki yaad" ka waqt bhi yahin se set ho. -->
+            <div class="mini-row hidden" aria-hidden="true">
                 <div id="namazCard"></div>
-                <div class="mini-tile" id="remindCard" title="Phone ke Calendar mein roz ka alarm lag jayega">
-                    <div class="mt-top"><span class="mt-ic"><i class="qi" data-qi="bell"></i></span><b data-lb="yaad">Roz ki yaad</b></div>
-                    <div class="mt-row">
-                        <input type="time" id="remindTime" value="20:00" aria-label="Roz ki yaad ka waqt" onchange="localStorage.setItem('remindTime', this.value)">
-                        <button type="button" class="mt-go" onclick="setReminder()">Lagayein</button>
-                    </div>
+                <div class="mini-tile" id="remindCard">
+                    <input type="time" id="remindTime" value="20:00" aria-label="Roz ki yaad ka waqt">
                 </div>
                 <div id="tasbeehCard"></div>
                 <div class="qr-row"><div id="qiblaCard"></div><div id="ramadanCard"></div></div>
@@ -523,9 +510,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <nav class="bottom-nav" aria-label="Main menu">
             <a href="quran.html"><span class="bn-ic"><i class="qi" data-qi="quran"></i></span><span class="bn-lb" data-lb="quran">Quran</span></a>
             <button type="button" onclick="scrollToTop()" class="on" aria-current="page"><span class="bn-ic"><i class="qi" data-qi="sabaq"></i></span><span class="bn-lb" data-lb="sabaq">Sabaq</span></button>
-            <a href="games.html" onclick="return openGames(event)"><span class="bn-ic"><i class="qi" data-qi="games"></i></span><span class="bn-lb" data-lb="games">Games</span></a>
             <a href="dua.html"><span class="bn-ic"><i class="qi" data-qi="dua"></i></span><span class="bn-lb" data-lb="dua">Duaein</span></a>
-            <button type="button" onclick="openShop()"><span class="bn-ic"><i class="qi" data-qi="shop"></i></span><span class="bn-lb" data-lb="shop">Shop</span></button>
+            <button type="button" onclick="if(window.TS&&TS.open)TS.open();else location.href='index.html'"><span class="bn-ic"><i class="qi" data-qi="tasbeeh"></i></span><span class="bn-lb" data-lb="tasbeeh">Tasbeeh</span></button>
+            <button type="button" onclick="openMore()"><span class="bn-ic"><i class="qi" data-qi="more"></i></span><span class="bn-lb">More</span></button>
         </nav>
         <script src="icons.js"></script>
     </div>
@@ -638,6 +625,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <script src="course-lang.js"></script>
     <script src="sunnat.js"></script>
     <script src="gate.js"></script>
+    <script src="more.js"></script>
     <script>
         // Admin password — wahi purana password, magar code mein seedha lafz nahi (char-codes mein).
         // Is tarah page ka source dekhne par password seedha nazar nahi aata. (Yaad rakhne ke liye:
@@ -1383,8 +1371,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         // Pehle 3 din: home par sirf sabaq + ayat (baaqi tiles/tools Day 3 ke baad, ya "Sab dikhayein" se)
         function applyEarlyMode() {
             const main = document.querySelector('main.dash'); if (!main) return;
-            const showAll = localStorage.getItem(pk('showAllTools')) === '1';
-            const early = !showAll && currentDay <= 3 && userRole !== 'admin';
+            const early = false;   // v160: pehle 3 din ka parda hata — ab taale "More" tab mein lagte hain
             main.classList.toggle('early', early);
             let btn = document.getElementById('earlyMoreBtn');
             if (early) {

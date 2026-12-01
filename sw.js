@@ -237,7 +237,14 @@
 //       aa gaye thay aur un ki ayat neeche nahi dikhti thi, ab wo apni surah/ayat ki jagah
 //       par hain aur har ek ki ayat (wordAyat + ayatText) bhi maujood hai. Tarteeq khud
 //       course.js ke aakhir mein banti hai, is liye aage jode naye din bhi sahi jagah lagen ge.
-const CACHE_NAME = 'quran-ustad-auto-v159';
+// v160: NEECHE KI BAR NAYA — sirf 5 tab: Quran · Sabaq · Duaein · Tasbeeh · More. Baaki sab
+//       (Arkan, Seerat, 99 Naam, Nahw-Sarf, Tajweed, Qibla, Ramadan, namaz ke auqaat, roz ki yaad,
+//       Inaam Ghar, Games, backup…) naye "More" tab mein — more.js. Wahan taleem ka taala hai:
+//       pehle 10 din ke alfaz yaad karo, uske baad har kuch din me ek naya option khulta hai
+//       (Day 11, 13, 15, 18, 21) aur ek baar "✨ Naya" dikhta hai. Roz marra wali cheezein
+//       (namaz, qibla, tasbeeh, yaad, Ramadan, backup) hamesha khuli. Backup ki yaad ab ek
+//       app-session mein bhi ek hi baar aati hai. Home ka purana quick-nav aur mini-row chhupa diya.
+const CACHE_NAME = 'quran-ustad-auto-v160';
 // v151: ZUBAAN KI BAAQI GHALTIYAN — (1) Arkan pages ke HAWALE (صحیح بخاری ۸، سورۃ النساء ۴:۱۰۳)
 //       ab mr/ar/fr/es par bhi theek: Arabi par asli Arabi imla (صحيح البخاري، سورة النساء) aur
 //       Arabi arqam, Marathi par Devanagari, French/Spanish par "Sourate"/"Sura" — pehle sab
@@ -275,6 +282,7 @@ const CORE = [
     './theme.css',
     './app.js',
     './gate.js',
+    './more.js',
     './tools.js',
     './sounds.js',
     './icons.js',
@@ -315,6 +323,7 @@ const ASSETS = [
     './theme.css',
     './app.js',
     './gate.js',
+    './more.js',
     './tools.js',
     './sounds.js',
     './course.js',

@@ -2305,6 +2305,10 @@ if (!window.QS_LITE) {
             if (now - ref < limit) return;
             var shown = parseInt(lsGet(NAG_KEY), 10) || 0;
             if (now - shown < DAY) return;             // din mein ek baar se zyada nahi
+            try {                                      // ek app-session mein bhi sirf ek baar (har safhe par dobara na aaye)
+                if (sessionStorage.getItem('fqNagShown') === '1') return;
+                sessionStorage.setItem('fqNagShown', '1');
+            } catch (e) {}
             lsSet(NAG_KEY, String(now));
             css();
             var bar = el('div'); bar.id = 'fqbBar';

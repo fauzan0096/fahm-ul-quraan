@@ -42,7 +42,9 @@
     /* Wapas / back */
     back: '<path d="M19.4 6.4L9.8 16l9.6 9.6"/>',
     /* Profile */
-    user: '<circle cx="16" cy="11.2" r="5.6"/><path d="M5.2 27c.7-5.6 5.2-9 10.8-9s10.1 3.4 10.8 9"/><path ' + A + ' d="M12.8 11.2h6.4" fill="none"/>'
+    user: '<circle cx="16" cy="11.2" r="5.6"/><path d="M5.2 27c.7-5.6 5.2-9 10.8-9s10.1 3.4 10.8 9"/><path ' + A + ' d="M12.8 11.2h6.4" fill="none"/>',
+    /* More — teen nuqte (neeche ki bar ka aakhri tab) */
+    more: '<circle class="af" cx="9.2" cy="16" r="2.5"/><circle class="af" cx="16" cy="16" r="2.5"/><circle class="af" cx="22.8" cy="16" r="2.5"/>'
   };
 
   function sprite() {
